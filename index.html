@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Midway Advisor 0.4</title>
+<style>
+*{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:26px;background:#0b161c;color:#edf7f8;font:15px/1.65 system-ui}h1{margin:0}small,footer{color:#a7bdc9}main{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:20px 0}section{padding:20px;background:#12232c;border:1px solid #2e4550;border-radius:14px;min-width:0}h2{font-size:18px;margin:0 0 10px;color:#81e7c4}input,select,button,textarea{color:inherit;background:#081820;border:1px solid #3e5966;border-radius:6px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer;color:#81e7c4}select{max-width:100%}label{display:block}textarea{width:100%}p{white-space:pre-line;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #36505e;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid input:not([type=checkbox]),.grid select{width:100%}#alerts{color:#ffd388}#shop{font-size:16px}#hero{font-size:18px}#catalog{width:100%}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}}
+</style>
+<small>MIDWAY　/　ADVISOR　0.4　　 本地分析 · 手动输入</small><h1>迷乱奇境 · 回合助手</h1><small id="sync"></small>
+<main><section><h2>01　队伍与进度</h2>
+<div class="grid"><select id="hero"></select><select id="a"></select><select id="b"></select><select id="c"></select>
+<label>房间 R<input id="room" type="number" min="0" max="16" value="0"></label>
+<label>难度 1–6+<input id="difficulty" type="number" min="1" max="6" value="5"></label>
+<label>持有金币<input id="gold" type="number" min="0"></label><label>下一命价格<input id="life" type="number" min="0"></label>
+<label>目标装空孔<input id="slots" type="number" min="0" value="1"></label><label>书的价格<input id="book" type="number" min="0"></label>
+<label><input id="missing" type="checkbox">缺复活次数</label><label><input id="frog" type="checkbox">已见超绝蛙并选完</label>
+<label><input id="hidden" type="checkbox">目标为隐藏首领</label><label><input id="key" type="checkbox">队伍已持书</label></div>
+<hr><h2>02　记录选择</h2>
+<label>优先强化的技能 <select id="skill"></select></label>
+<p><select id="catalog"></select></p>
+<button id="own">加入已有</button> <button id="ally">队友持有</button> <button id="offer">加入商店</button>
+<p><small>名称沿用英文数据源。每行一项，可直接编辑或删除。</small></p>
+<label>已选装备、纪念品与强化<textarea id="owned" rows="2"></textarea></label>
+<label>队友装备<textarea id="allied" rows="1"></textarea></label>
+<label>当前商店 · 每行填写名称和实际补齐价<textarea id="offers" rows="3" placeholder="Ballista=1800"></textarea></label>
+<button onclick="location.reload()">重置本局</button></section>
+<section><h2 id="name"></h2><p id="alerts"></p><hr><h2>本轮商店</h2><p id="shop"></p><hr><h2>推荐目标 · 尚未持有</h2><p id="targets"></p><details><summary>查看两站长局统计</summary><p id="details"></p><small>MS 为 MidwayStats，DCP 为 DotaCounterPick。两者数据可能重叠。</small></details><h2>纪念品参考</h2><p id="souvenir"></p><h2>强化优先参考</h2><p id="augment"></p><h2>常见前六级加点</h2><p id="skills"></p><hr><small id="dates"></small><p><small>终装数据来自 30 分钟以上对局。建议结合规则与统计倾向，没有按难度拆分的逐回合胜率。仅对比可独立购买的单件，选完后更新库存和金币。</small></p></section></main>
+<script>
+const el=id=>document.getElementById(id),list=id=>el(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
+function fill(id,pairs){let v=el(id).value;el(id).replaceChildren(...pairs.map(([k,t])=>new Option(t,k)));if(pairs.some(p=>p[0]===v))el(id).value=v}
+let rev=0;
+async function refresh(){
+ let stamp=++rev;
+ try{
+ let s={hero:el('hero').value,team:['a','b','c'].map(id=>el(id).value).filter(Boolean),skill:el('skill').value,owned:list('owned'),allied:list('allied'),offers:{}};
+ if(new Set([s.hero,...s.team]).size!==1+s.team.length)throw Error('英雄与队友不能重复');
+ for(let id of ['room','difficulty','gold','life','slots','book']){s[id]=el(id).value===''?null:Number(el(id).value);if(!el(id).checkValidity())throw Error('检查数值范围')}
+ for(let id of ['key','hidden','missing','frog'])s[id]=el(id).checked;
+ for(let line of list('offers')){let m=line.match(/^(.+?)\s*=\s*(\d+)$/);if(!m||m[1] in s.offers)throw Error('商店每行填 名称=价格，避免重复');s.offers[m[1]]=Number(m[2])}
+ const d=await (await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)})).json();
+ if(stamp!==rev)return;if(d.error)throw Error(d.error);
+ el('sync').textContent=d.status;el('name').textContent=d.hero+' · R'+s.room;
+ el('alerts').textContent=d.messages.join('\n');
+ el('shop').textContent=d.picks.map(row=>row.join(' · ')).join('\n')||'当前无待比较的商店商品';
+ for(let k of ['targets','souvenir','augment','skills'])el(k).textContent=d[k].slice(0,k==='souvenir'?3:6).join(k==='skills'?' → ':'\n');
+ el('details').textContent=d.details.join('\n');el('dates').textContent='MidwayStats '+d.dates[0]+' / DotaCounterPick '+d.dates[1];
+ fill('catalog',d.catalog.map(x=>[x,x]));fill('skill',[['','按常见度'],...[...new Set(d.skills)].map(x=>[x,x])])
+ }catch(e){if(stamp===rev){el('alerts').textContent=e.message;for(let k of ['name','shop','targets','souvenir','augment','skills','details'])el(k).textContent=''}}
+}
+async function start(){
+ let h=await (await fetch('/heroes')).json(),p=Object.entries(h).map(([k,v])=>[k,v[0]]);
+ fill('hero',p);for(let id of ['a','b','c'])fill(id,[['','队友 · 待选'],...p]);
+ document.addEventListener('input',e=>{if(e.target.id==='catalog')return;
+ if(e.target.id==='hero'){for(let k of ['owned','offers','skill'])el(k).value='';el('frog').checked=false}
+ if(e.target.id==='room')el('offers').value='';
+ if(['a','b','c'].includes(e.target.id))el('allied').value='';
+ refresh()});
+ for(const [id,k] of [['own','owned'],['ally','allied'],['offer','offers']])el(id).onclick=()=>{el(k).value+=(el(k).value?'\n':'')+el('catalog').value+(k==='offers'?'=':'');el(k).focus();refresh()};
+ refresh();setInterval(refresh,15000)
+}start()
+</script></html>
