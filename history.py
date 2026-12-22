@@ -79,7 +79,18 @@ def refresh_records(source=fetch):
             fetched[mid]=source(mid)
         row=join(fetched[mid],e)
         if row:result.append(row)
-    with tempfile.NamedTemporaryFile(dir=root,delete=False,mode='w',encoding='utf8') as f:
-        json.dump(result,f,ensure_ascii=False)
-    os.replace(f.name,cache)
+    tmp_name=None
+    replaced=False
+    try:
+        with tempfile.NamedTemporaryFile(dir=root,delete=False,mode='w',encoding='utf8') as f:
+            tmp_name=f.name
+            json.dump(result,f,ensure_ascii=False)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp_name,cache)
+        replaced=True
+    finally:
+        if not replaced and tmp_name is not None:
+            try:os.unlink(tmp_name)
+            except OSError:pass
     return result

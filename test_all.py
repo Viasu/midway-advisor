@@ -30,15 +30,26 @@ class Tests(unittest.TestCase):
             sd.CACHE.write_text('bad json')
             self.assertEqual(read()['checked'],0)
     def test_http(self):
+        opener=urllib.request.build_opener(urllib.request.ProxyHandler({}))
         with app.ThreadingHTTPServer(('127.0.0.1',0),app.Handler) as server:
             t=threading.Thread(target=server.serve_forever,daemon=True)
             t.start()
             url='http://127.0.0.1:'+str(server.server_port)
             try:
-                self.assertIn(b'Midway',urllib.request.urlopen(url).read())
+                with opener.open(url) as resp:
+                    self.assertIn(b'Midway',resp.read())
                 for k in CAT:
                     req=urllib.request.Request(url+'/plan',json.dumps(dict(hero=k)).encode(),{'Content-Type':'application/json'})
-                    self.assertEqual(json.load(urllib.request.urlopen(req))['hero'],CAT[k][0])
+                    with opener.open(req) as resp:
+                        self.assertEqual(json.load(resp)['hero'],CAT[k][0])
+                req=urllib.request.Request(url+'/plan',json.dumps(dict(hero='sniper')).encode(),
+                                           {'Content-Type':'application/json; charset=utf-8'})
+                with opener.open(req) as resp:
+                    self.assertEqual(json.load(resp)['hero'],CAT['sniper'][0])
+                bad=urllib.request.Request(url+'/plan',json.dumps([1,2]).encode(),
+                                           {'Content-Type':'application/json; charset=utf-8'})
+                with opener.open(bad) as resp:
+                    self.assertEqual(json.load(resp),{'error':'请求体必须为 JSON 对象'})
             finally:server.shutdown()
     def test_dedup(self):
         s=dict(patch='example',difficulty=5,depth=0,route='regular',hero='lina',room=6,scene='shop',state_key='x',offered=['a','b'])

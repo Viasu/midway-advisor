@@ -1,0 +1,1654 @@
+{
+  "reference": "references/Screenshot 2026-12-22 054033.png",
+  "language": "zh-Hans-CN",
+  "anchor_max_mad": 16.0,
+  "layouts": [
+    {
+      "scene": "shop",
+      "layout_id": "zh_cn_2587x1456",
+      "anchors": [
+        {
+          "anchor_id": "shop_banner",
+          "crop": {
+            "x": 140,
+            "y": 230,
+            "width": 80,
+            "height": 140
+          },
+          "search_region": {
+            "x": 110,
+            "y": 200,
+            "width": 150,
+            "height": 220
+          }
+        },
+        {
+          "anchor_id": "shop_close_x",
+          "crop": {
+            "x": 2295,
+            "y": 118,
+            "width": 46,
+            "height": 46
+          },
+          "search_region": {
+            "x": 2265,
+            "y": 95,
+            "width": 110,
+            "height": 95
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 836,
+            "y": 1232,
+            "width": 98,
+            "height": 30
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "虚无之灵": "void-spirit",
+            "狙击手": "sniper",
+            "天穹守望者": "arc-warden",
+            "虚无之灵|": "void-spirit"
+          },
+          "catalog_aliases": "heroes"
+        },
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 829,
+            "y": 1230,
+            "width": 108,
+            "height": 32
+          },
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "《虚无之灵": "void-spirit"
+          },
+          "catalog_aliases": "heroes"
+        },
+        {
+          "field": "gold",
+          "box": {
+            "x": 1125,
+            "y": 1173,
+            "width": 124,
+            "height": 47
+          },
+          "language": "en-US",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        {
+          "field": "life_price",
+          "box": {
+            "x": 2057,
+            "y": 1104,
+            "width": 59,
+            "height": 40
+          },
+          "preprocess": "upscale",
+          "language": "en-US",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        {
+          "field": "life_at_cap",
+          "box": {
+            "x": 2030,
+            "y": 1095,
+            "width": 247,
+            "height": 65
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "生命数达到最大": true,
+            "生达到最大": true
+          }
+        }
+      ],
+      "slots": [
+        {
+          "slot_id": "shop_group.s1",
+          "box": {
+            "x": 330,
+            "y": 140,
+            "width": 380,
+            "height": 260
+          },
+          "anchor": {
+            "anchor_id": "slot_s1_edge",
+            "crop": {
+              "x": 659,
+              "y": 335,
+              "width": 35,
+              "height": 24
+            },
+            "search_region": {
+              "x": 653,
+              "y": 329,
+              "width": 47,
+              "height": 36
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 380,
+                "y": 156,
+                "width": 260,
+                "height": 43
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "aliases": {
+                "黑皇杖": "Black King Bar",
+                "猎鹰战刃": "Falcon Blade",
+                "达贡之神力": "Dagon",
+                "动力鞋": "Power Treads",
+                "纷争面纱": "Veil of Discord",
+                "散华": "Sange",
+                "夜叉": "Yasha",
+                "振魂石": "Soul Booster",
+                "漩涡": "Maelstrom",
+                "阿哈利姆神杖": "Aghanim's Scepter",
+                "水晶剑": "Crystalys",
+                "疯狂面具": "Mask of Madness",
+                "魔鬼意志": "Devil's Will",
+                "阿托斯之棍": "Rod of Atos",
+                "撒旦之邪力": "Satanic",
+                "吸血鬼獠牙": "Vampire Fangs",
+                "骑士剑": "Paladin Sword",
+                "蝴蝶": "Butterfly",
+                "空明杖": "Oblivion Staff",
+                "坚韧球": "Perseverance",
+                "旋涡": "Maelstrom"
+              },
+              "catalog_aliases": "equipment"
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 460,
+                "y": 330,
+                "width": 150,
+                "height": 44
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 426,
+                "y": 250,
+                "width": 104,
+                "height": 75
+              },
+              "catalog_image": true
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s2",
+          "box": {
+            "x": 730,
+            "y": 140,
+            "width": 380,
+            "height": 260
+          },
+          "anchor": {
+            "anchor_id": "slot_s2_edge",
+            "crop": {
+              "x": 1059,
+              "y": 335,
+              "width": 35,
+              "height": 24
+            },
+            "search_region": {
+              "x": 1053,
+              "y": 329,
+              "width": 47,
+              "height": 36
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 776,
+                "y": 157,
+                "width": 297,
+                "height": 47
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "aliases": {
+                "黑皇杖": "Black King Bar",
+                "猎鹰战刃": "Falcon Blade",
+                "达贡之神力": "Dagon",
+                "动力鞋": "Power Treads",
+                "纷争面纱": "Veil of Discord",
+                "散华": "Sange",
+                "夜叉": "Yasha",
+                "振魂石": "Soul Booster",
+                "漩涡": "Maelstrom",
+                "阿哈利姆神杖": "Aghanim's Scepter",
+                "水晶剑": "Crystalys",
+                "疯狂面具": "Mask of Madness",
+                "魔鬼意志": "Devil's Will",
+                "阿托斯之棍": "Rod of Atos",
+                "撒旦之邪力": "Satanic",
+                "吸血鬼獠牙": "Vampire Fangs",
+                "骑士剑": "Paladin Sword",
+                "蝴蝶": "Butterfly",
+                "空明杖": "Oblivion Staff",
+                "坚韧球": "Perseverance"
+              },
+              "catalog_aliases": "equipment"
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 861,
+                "y": 330,
+                "width": 150,
+                "height": 44
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 832,
+                "y": 250,
+                "width": 104,
+                "height": 75
+              },
+              "catalog_image": true
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s3",
+          "box": {
+            "x": 1130,
+            "y": 140,
+            "width": 380,
+            "height": 260
+          },
+          "anchor": {
+            "anchor_id": "slot_s3_edge",
+            "crop": {
+              "x": 1459,
+              "y": 335,
+              "width": 35,
+              "height": 24
+            },
+            "search_region": {
+              "x": 1453,
+              "y": 329,
+              "width": 47,
+              "height": 36
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1170,
+                "y": 155,
+                "width": 274,
+                "height": 42
+              },
+              "preprocess": "text_dark_bg",
+              "strip_cjk_spaces": true,
+              "aliases": {
+                "黑皇杖": "Black King Bar",
+                "猎鹰战刃": "Falcon Blade",
+                "达贡之神力": "Dagon",
+                "动力鞋": "Power Treads",
+                "纷争面纱": "Veil of Discord",
+                "散华": "Sange",
+                "夜叉": "Yasha",
+                "振魂石": "Soul Booster",
+                "漩涡": "Maelstrom",
+                "阿哈利姆神杖": "Aghanim's Scepter",
+                "水晶剑": "Crystalys",
+                "疯狂面具": "Mask of Madness",
+                "魔鬼意志": "Devil's Will",
+                "阿托斯之棍": "Rod of Atos",
+                "撒旦之邪力": "Satanic",
+                "吸血鬼獠牙": "Vampire Fangs",
+                "骑士剑": "Paladin Sword",
+                "蝴蝶": "Butterfly",
+                "空明杖": "Oblivion Staff",
+                "坚韧球": "Perseverance"
+              },
+              "catalog_aliases": "equipment"
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 1262,
+                "y": 330,
+                "width": 150,
+                "height": 44
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1236,
+                "y": 250,
+                "width": 104,
+                "height": 75
+              },
+              "catalog_image": true
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s4",
+          "box": {
+            "x": 1530,
+            "y": 140,
+            "width": 380,
+            "height": 260
+          },
+          "anchor": {
+            "anchor_id": "slot_s4_edge",
+            "crop": {
+              "x": 1859,
+              "y": 335,
+              "width": 35,
+              "height": 24
+            },
+            "search_region": {
+              "x": 1853,
+              "y": 329,
+              "width": 47,
+              "height": 36
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1570,
+                "y": 155,
+                "width": 274,
+                "height": 42
+              },
+              "preprocess": "text_dark_bg",
+              "strip_cjk_spaces": true,
+              "aliases": {
+                "黑皇杖": "Black King Bar",
+                "猎鹰战刃": "Falcon Blade",
+                "达贡之神力": "Dagon",
+                "动力鞋": "Power Treads",
+                "纷争面纱": "Veil of Discord",
+                "散华": "Sange",
+                "夜叉": "Yasha",
+                "振魂石": "Soul Booster",
+                "漩涡": "Maelstrom",
+                "阿哈利姆神杖": "Aghanim's Scepter",
+                "水晶剑": "Crystalys",
+                "疯狂面具": "Mask of Madness",
+                "魔鬼意志": "Devil's Will",
+                "阿托斯之棍": "Rod of Atos",
+                "撒旦之邪力": "Satanic",
+                "吸血鬼獠牙": "Vampire Fangs",
+                "骑士剑": "Paladin Sword",
+                "蝴蝶": "Butterfly",
+                "空明杖": "Oblivion Staff",
+                "坚韧球": "Perseverance",
+                "夜又": "Yasha"
+              },
+              "catalog_aliases": "equipment"
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 1661,
+                "y": 330,
+                "width": 150,
+                "height": 44
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            },
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1643,
+                "y": 250,
+                "width": 104,
+                "height": 75
+              },
+              "catalog_image": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "reward",
+      "layout_id": "zh_cn_sparky_2587x1456",
+      "reference": "references/Screenshot 2026-12-22 054136.png",
+      "anchors": [
+        {
+          "anchor_id": "sparky_title",
+          "crop": {
+            "x": 520,
+            "y": 390,
+            "width": 180,
+            "height": 50
+          },
+          "search_region": {
+            "x": 490,
+            "y": 370,
+            "width": 240,
+            "height": 90
+          }
+        },
+        {
+          "anchor_id": "reward_card_corner",
+          "crop": {
+            "x": 1731,
+            "y": 405,
+            "width": 47,
+            "height": 35
+          },
+          "search_region": {
+            "x": 1723,
+            "y": 397,
+            "width": 63,
+            "height": 51
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_name",
+          "box": {
+            "x": 510,
+            "y": 385,
+            "width": 210,
+            "height": 62
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "炸毛怪": "sparky"
+          }
+        },
+        {
+          "field": "reward_1",
+          "box": {
+            "x": 950,
+            "y": 533,
+            "width": 278,
+            "height": 47
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "踏之爪": "踏之爪",
+            "跨维度之刃": "跨维度之刃",
+            "魔霭面纱": "魔霭面纱",
+            "魔靄面紗": "魔霭面纱",
+            "魔靄面纱": "魔霭面纱"
+          },
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_2",
+          "box": {
+            "x": 1390,
+            "y": 533,
+            "width": 270,
+            "height": 47
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "回荡手套": "回荡手套",
+            "维生素软糖": "维生素软糖",
+            "风暴术师的护甲": "风暴术师的护甲"
+          },
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_3",
+          "box": {
+            "x": 1830,
+            "y": 533,
+            "width": 280,
+            "height": 47
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "史德利古尔之牙": "史德利古尔之牙",
+            "稀有纪念品强化": "稀有纪念品强化",
+            "传奇纪念品强化": "传奇纪念品强化"
+          },
+          "catalog_aliases": "souvenirs"
+        }
+      ]
+    },
+    {
+      "scene": "npc",
+      "layout_id": "zh_cn_slick_2587x1456",
+      "reference": "references/Screenshot 2026-12-22 054435.png",
+      "anchors": [
+        {
+          "anchor_id": "slick_portrait",
+          "crop": {
+            "x": 790,
+            "y": 520,
+            "width": 160,
+            "height": 180
+          },
+          "search_region": {
+            "x": 760,
+            "y": 490,
+            "width": 220,
+            "height": 240
+          }
+        },
+        {
+          "anchor_id": "slick_exit_icon",
+          "crop": {
+            "x": 1620,
+            "y": 480,
+            "width": 130,
+            "height": 90
+          },
+          "search_region": {
+            "x": 1590,
+            "y": 450,
+            "width": 190,
+            "height": 150
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_option_1",
+          "box": {
+            "x": 1225,
+            "y": 575,
+            "width": 225,
+            "height": 46
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "填满强化镶孔": "stash_fill_sockets"
+          }
+        },
+        {
+          "field": "npc_option_2",
+          "box": {
+            "x": 1620,
+            "y": 575,
+            "width": 175,
+            "height": 46
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "离开": "leave"
+          }
+        },
+        {
+          "field": "price",
+          "box": {
+            "x": 1248,
+            "y": 880,
+            "width": 125,
+            "height": 44
+          },
+          "language": "en-US",
+          "preprocess": "upscale",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 99999
+        }
+      ]
+    },
+    {
+      "scene": "reward",
+      "layout_id": "zh_cn_sparky_1728x972",
+      "reference": "references/found_02_souvenir3_BV1gNUPzKEjs.jpg",
+      "anchors": [
+        {
+          "anchor_id": "sparky_title",
+          "crop": {
+            "x": 344,
+            "y": 244,
+            "width": 90,
+            "height": 31
+          },
+          "search_region": {
+            "x": 336,
+            "y": 236,
+            "width": 106,
+            "height": 47
+          }
+        },
+        {
+          "anchor_id": "reward_card_corner",
+          "crop": {
+            "x": 1190,
+            "y": 247,
+            "width": 28,
+            "height": 24
+          },
+          "search_region": {
+            "x": 1182,
+            "y": 239,
+            "width": 44,
+            "height": 40
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_name",
+          "box": {
+            "x": 335,
+            "y": 242,
+            "width": 115,
+            "height": 37
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "炸毛怪": "sparky"
+          }
+        },
+        {
+          "field": "reward_1",
+          "box": {
+            "x": 660,
+            "y": 344,
+            "width": 95,
+            "height": 30
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "银夜战刃": "银夜战刃",
+            "钅艮夜战刃": "银夜战刃"
+          },
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_2",
+          "box": {
+            "x": 984,
+            "y": 344,
+            "width": 115,
+            "height": 30
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "高射炮弹": "高射炮弹"
+          },
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_3",
+          "box": {
+            "x": 1302,
+            "y": 344,
+            "width": 120,
+            "height": 30
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "老石头": "老石头"
+          },
+          "catalog_aliases": "souvenirs"
+        }
+      ]
+    },
+    {
+      "scene": "combat",
+      "layout_id": "zh_cn_finale_1918x1079",
+      "reference": "references/found_04_item_popup_BV1B7UTz9E56.jpg",
+      "anchors": [
+        {
+          "anchor_id": "finale_title",
+          "crop": {
+            "x": 893,
+            "y": 17,
+            "width": 128,
+            "height": 38
+          },
+          "search_region": {
+            "x": 888,
+            "y": 12,
+            "width": 138,
+            "height": 48
+          }
+        },
+        {
+          "anchor_id": "boss_healthbar",
+          "crop": {
+            "x": 694,
+            "y": 161,
+            "width": 240,
+            "height": 26
+          },
+          "search_region": {
+            "x": 686,
+            "y": 153,
+            "width": 256,
+            "height": 42
+          }
+        }
+      ]
+    },
+    {
+      "scene": "shop",
+      "layout_id": "zh_cn_4col_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 183253.png",
+      "anchors": [
+        {
+          "anchor_id": "shop_banner",
+          "crop": {
+            "x": 195,
+            "y": 340,
+            "width": 120,
+            "height": 220
+          },
+          "search_region": {
+            "x": 175,
+            "y": 320,
+            "width": 160,
+            "height": 260
+          }
+        },
+        {
+          "anchor_id": "shop_close_x",
+          "crop": {
+            "x": 3400,
+            "y": 175,
+            "width": 68,
+            "height": 68
+          },
+          "search_region": {
+            "x": 3380,
+            "y": 155,
+            "width": 108,
+            "height": 108
+          }
+        },
+        {
+          "anchor_id": "shop_top_left",
+          "crop": {
+            "x": 370,
+            "y": 155,
+            "width": 90,
+            "height": 80
+          },
+          "search_region": {
+            "x": 358,
+            "y": 143,
+            "width": 114,
+            "height": 104
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 1230,
+            "y": 1825,
+            "width": 160,
+            "height": 48
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "heroes",
+          "aliases": {
+            "虚无之灵|": "void-spirit"
+          }
+        },
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 1230,
+            "y": 1825,
+            "width": 160,
+            "height": 48
+          },
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "heroes",
+          "aliases": {
+            "《虚无之灵": "void-spirit"
+          }
+        },
+        {
+          "field": "gold",
+          "box": {
+            "x": 1668,
+            "y": 1742,
+            "width": 180,
+            "height": 68
+          },
+          "language": "en-US",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        {
+          "field": "life_price",
+          "box": {
+            "x": 3050,
+            "y": 1640,
+            "width": 110,
+            "height": 56
+          },
+          "language": "en-US",
+          "preprocess": "upscale",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        {
+          "field": "life_at_cap",
+          "box": {
+            "x": 3010,
+            "y": 1620,
+            "width": 360,
+            "height": 96
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "生命数达到最大": true,
+            "生达到最大": true
+          }
+        }
+      ],
+      "slots": [
+        {
+          "slot_id": "shop_group.s1",
+          "box": {
+            "x": 480,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s1_edge",
+            "crop": {
+              "x": 968,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 958,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 540,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 675,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s2",
+          "box": {
+            "x": 1080,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s2_edge",
+            "crop": {
+              "x": 1568,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 1558,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1140,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 1275,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s3",
+          "box": {
+            "x": 1680,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s3_edge",
+            "crop": {
+              "x": 2168,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 2158,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1740,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 1875,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s4",
+          "box": {
+            "x": 2280,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s4_edge",
+            "crop": {
+              "x": 2768,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 2758,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 2340,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 2475,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "shop",
+      "layout_id": "zh_cn_3col_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 182128.png",
+      "anchors": [
+        {
+          "anchor_id": "shop_banner",
+          "crop": {
+            "x": 500,
+            "y": 340,
+            "width": 120,
+            "height": 220
+          },
+          "search_region": {
+            "x": 480,
+            "y": 320,
+            "width": 160,
+            "height": 260
+          }
+        },
+        {
+          "anchor_id": "shop_close_x",
+          "crop": {
+            "x": 3095,
+            "y": 175,
+            "width": 68,
+            "height": 68
+          },
+          "search_region": {
+            "x": 3075,
+            "y": 155,
+            "width": 108,
+            "height": 108
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 1230,
+            "y": 1825,
+            "width": 160,
+            "height": 48
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "heroes"
+        },
+        {
+          "field": "hero_locked",
+          "box": {
+            "x": 1230,
+            "y": 1825,
+            "width": 160,
+            "height": 48
+          },
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "heroes",
+          "aliases": {
+            "《虚无之灵": "void-spirit"
+          }
+        },
+        {
+          "field": "gold",
+          "box": {
+            "x": 1688,
+            "y": 1742,
+            "width": 180,
+            "height": 68
+          },
+          "language": "en-US",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 999999
+        },
+        {
+          "field": "life_price",
+          "box": {
+            "x": 2760,
+            "y": 1640,
+            "width": 110,
+            "height": 56
+          },
+          "language": "en-US",
+          "preprocess": "upscale",
+          "number_mode": "gold",
+          "minimum": 0,
+          "maximum": 99999
+        },
+        {
+          "field": "life_at_cap",
+          "box": {
+            "x": 2710,
+            "y": 1620,
+            "width": 360,
+            "height": 96
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "生命数达到最大": true,
+            "生达到最大": true
+          }
+        }
+      ],
+      "slots": [
+        {
+          "slot_id": "shop_group.s1",
+          "box": {
+            "x": 780,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s1_edge",
+            "crop": {
+              "x": 1268,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 1258,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 840,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 975,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s2",
+          "box": {
+            "x": 1380,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s2_edge",
+            "crop": {
+              "x": 1868,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 1858,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 1440,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 1575,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        },
+        {
+          "slot_id": "shop_group.s3",
+          "box": {
+            "x": 1980,
+            "y": 210,
+            "width": 560,
+            "height": 380
+          },
+          "anchor": {
+            "anchor_id": "shop_group_s3_edge",
+            "crop": {
+              "x": 2468,
+              "y": 496,
+              "width": 52,
+              "height": 36
+            },
+            "search_region": {
+              "x": 2458,
+              "y": 486,
+              "width": 72,
+              "height": 56
+            }
+          },
+          "fields": [
+            {
+              "field": "entity_id",
+              "box": {
+                "x": 2040,
+                "y": 232,
+                "width": 420,
+                "height": 64
+              },
+              "preprocess": "upscale",
+              "strip_cjk_spaces": true,
+              "catalog_aliases": "equipment",
+              "aliases": {
+                "旋涡": "Maelstrom"
+              }
+            },
+            {
+              "field": "price",
+              "box": {
+                "x": 2175,
+                "y": 490,
+                "width": 225,
+                "height": 64
+              },
+              "language": "en-US",
+              "preprocess": "upscale",
+              "number_mode": "gold",
+              "minimum": 0,
+              "maximum": 99999
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "scene": "reward",
+      "layout_id": "zh_cn_sparky_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 182421.png",
+      "anchors": [
+        {
+          "anchor_id": "sparky_title",
+          "crop": {
+            "x": 830,
+            "y": 575,
+            "width": 220,
+            "height": 85
+          },
+          "search_region": {
+            "x": 810,
+            "y": 555,
+            "width": 260,
+            "height": 125
+          }
+        },
+        {
+          "anchor_id": "reward_card_corner",
+          "crop": {
+            "x": 2580,
+            "y": 610,
+            "width": 50,
+            "height": 44
+          },
+          "search_region": {
+            "x": 2560,
+            "y": 590,
+            "width": 90,
+            "height": 84
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_name",
+          "box": {
+            "x": 830,
+            "y": 575,
+            "width": 220,
+            "height": 85
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "炸毛怪": "sparky"
+          }
+        },
+        {
+          "field": "reward_1",
+          "box": {
+            "x": 1470,
+            "y": 775,
+            "width": 420,
+            "height": 70
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_2",
+          "box": {
+            "x": 2020,
+            "y": 775,
+            "width": 420,
+            "height": 70
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "souvenirs"
+        },
+        {
+          "field": "reward_3",
+          "box": {
+            "x": 2620,
+            "y": 775,
+            "width": 420,
+            "height": 70
+          },
+          "preprocess": "text_dark_bg",
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "souvenirs"
+        }
+      ]
+    },
+    {
+      "scene": "hero",
+      "layout_id": "zh_cn_selection_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 182536.png",
+      "anchors": [
+        {
+          "anchor_id": "strength_stat",
+          "crop": {
+            "x": 330,
+            "y": 386,
+            "width": 62,
+            "height": 55
+          },
+          "search_region": {
+            "x": 318,
+            "y": 374,
+            "width": 86,
+            "height": 79
+          }
+        },
+        {
+          "anchor_id": "intelligence_stat",
+          "crop": {
+            "x": 330,
+            "y": 540,
+            "width": 60,
+            "height": 58
+          },
+          "search_region": {
+            "x": 318,
+            "y": 528,
+            "width": 84,
+            "height": 82
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "hero_hover",
+          "box": {
+            "x": 100,
+            "y": 267,
+            "width": 265,
+            "height": 80
+          },
+          "strip_cjk_spaces": true,
+          "catalog_aliases": "heroes"
+        }
+      ]
+    },
+    {
+      "scene": "npc",
+      "layout_id": "zh_cn_npc_2col_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 182339.png",
+      "anchors": [
+        {
+          "anchor_id": "first_card_corner",
+          "crop": {
+            "x": 1735,
+            "y": 660,
+            "width": 55,
+            "height": 60
+          },
+          "search_region": {
+            "x": 1723,
+            "y": 648,
+            "width": 79,
+            "height": 84
+          }
+        },
+        {
+          "anchor_id": "second_card_corner",
+          "crop": {
+            "x": 2245,
+            "y": 660,
+            "width": 55,
+            "height": 60
+          },
+          "search_region": {
+            "x": 2233,
+            "y": 648,
+            "width": 79,
+            "height": 84
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_name",
+          "box": {
+            "x": 1290,
+            "y": 658,
+            "width": 240,
+            "height": 72
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "老滑头": "slick",
+            "复印哥": "copier",
+            "闪闪": "shiny",
+            "超绝蛙": "super_frog"
+          }
+        }
+      ]
+    },
+    {
+      "scene": "npc",
+      "layout_id": "zh_cn_npc_3col_3840x2160",
+      "reference": "references/Screenshot 2026-12-22 182344.png",
+      "anchors": [
+        {
+          "anchor_id": "first_card_corner",
+          "crop": {
+            "x": 1480,
+            "y": 660,
+            "width": 55,
+            "height": 60
+          },
+          "search_region": {
+            "x": 1468,
+            "y": 648,
+            "width": 79,
+            "height": 84
+          }
+        },
+        {
+          "anchor_id": "second_card_corner",
+          "crop": {
+            "x": 1990,
+            "y": 660,
+            "width": 55,
+            "height": 60
+          },
+          "search_region": {
+            "x": 1978,
+            "y": 648,
+            "width": 79,
+            "height": 84
+          }
+        }
+      ],
+      "fields": [
+        {
+          "field": "npc_name",
+          "box": {
+            "x": 1040,
+            "y": 658,
+            "width": 240,
+            "height": 72
+          },
+          "preprocess": "upscale",
+          "strip_cjk_spaces": true,
+          "aliases": {
+            "老滑头": "slick",
+            "复印哥": "copier",
+            "闪闪": "shiny",
+            "超绝蛙": "super_frog"
+          }
+        }
+      ]
+    }
+  ]
+}

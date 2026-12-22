@@ -1,16 +1,25 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Midway Advisor 0.4</title>
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Midway Advisor 0.9-dev</title>
 <style>
 *{box-sizing:border-box}body{max-width:1140px;margin:auto;padding:26px;background:#0b161c;color:#edf7f8;font:15px/1.65 system-ui}h1{margin:0}small,footer{color:#a7bdc9}main{display:grid;grid-template-columns:1fr 1.1fr;gap:18px;margin:20px 0}section{padding:20px;background:#12232c;border:1px solid #2e4550;border-radius:14px;min-width:0}h2{font-size:18px;margin:0 0 10px;color:#81e7c4}input,select,button,textarea{color:inherit;background:#081820;border:1px solid #3e5966;border-radius:6px;padding:8px;max-width:100%;font:inherit}button{cursor:pointer;color:#81e7c4}select{max-width:100%}label{display:block}textarea{width:100%}p{white-space:pre-line;overflow-wrap:anywhere}hr{border:0;border-top:1px solid #36505e;margin:18px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}.grid input:not([type=checkbox]),.grid select{width:100%}#alerts{color:#ffd388}#shop{font-size:16px}#hero{font-size:18px}#catalog{width:100%}@media(max-width:780px){main{grid-template-columns:1fr}body{padding:10px}}
 </style>
-<small>MIDWAY　/　ADVISOR　0.4　　 本地分析 · 手动输入</small><h1>迷乱奇境 · 回合助手</h1><small id="sync"></small>
+<small>MIDWAY　/　ADVISOR　0.9-dev　　 本地分析 · 手动输入</small><h1>迷乱奇境 · 回合助手</h1><small id="sync"></small>
 <main><section><h2>01　队伍与进度</h2>
 <div class="grid"><select id="hero"></select><select id="a"></select><select id="b"></select><select id="c"></select>
 <label>房间 R<input id="room" type="number" min="0" max="16" value="0"></label>
 <label>难度 1–6+<input id="difficulty" type="number" min="1" max="6" value="5"></label>
+<label>当前场景<select id="stage"><option value="">按回合判断</option><option value="hero_select">选人</option><option value="rest">休息</option><option value="shop">商店已打开</option><option value="pre_battle">备战</option><option value="combat">战斗</option><option value="post_battle">战后</option><option value="summary">结算</option></select></label>
 <label>持有金币<input id="gold" type="number" min="0"></label><label>下一命价格<input id="life" type="number" min="0"></label>
-<label>目标装空孔<input id="slots" type="number" min="0" value="1"></label><label>书的价格<input id="book" type="number" min="0"></label>
+<label>目标装空孔<input id="slots" type="number" min="0"></label><label>书的价格<input id="book" type="number" min="0"></label>
+<label>可用主格<input id="free_slots" type="number" min="0" max="6"></label><label>刷新费用<input id="refresh_cost" type="number" min="0"></label>
+<label>钉住费用<input id="pin_cost" type="number" min="0"></label><label>已选纪念品<input id="souvenir_choice" placeholder="英文名称"></label>
 <label><input id="missing" type="checkbox">缺复活次数</label><label><input id="frog" type="checkbox">已见超绝蛙并选完</label>
-<label><input id="hidden" type="checkbox">目标为隐藏首领</label><label><input id="key" type="checkbox">队伍已持书</label></div>
+<label><input id="hidden" type="checkbox">目标为隐藏首领</label><label><input id="key" type="checkbox">队伍已持书</label>
+<label><input id="route_locked" type="checkbox">锁定当前构筑路线</label><label><input id="shop_complete" type="checkbox">本房货架已完整确认</label></div>
+<details><summary>终局进度与 NPC 确认</summary>
+<label>隐藏线交付状态<select id="hidden_progress"><option value="">尚未确认</option><option value="book_delivered">已交书</option><option value="delivery_failed">交书失败</option><option value="teleported_hidden">已传送至 R16</option></select></label>
+<label>当前复活次数<input id="lives" type="number" min="0"></label><label>复活次数上限<input id="cap" type="number" min="0"></label>
+<p id="npc_candidates"></p><label>NPC 观察记录（JSON）<textarea id="npc_observations" rows="3" placeholder='{"bristleback_shop":{"present":true}}'></textarea></label>
+</details>
 <hr><h2>02　记录选择</h2>
 <label>优先强化的技能 <select id="skill"></select></label>
 <p><select id="catalog"></select></p>
@@ -18,40 +27,191 @@
 <p><small>名称沿用英文数据源。每行一项，可直接编辑或删除。</small></p>
 <label>已选装备、纪念品与强化<textarea id="owned" rows="2"></textarea></label>
 <label>队友装备<textarea id="allied" rows="1"></textarea></label>
-<label>当前商店 · 每行填写名称和实际补齐价<textarea id="offers" rows="3" placeholder="Ballista=1800"></textarea></label>
-<button onclick="location.reload()">重置本局</button></section>
-<section><h2 id="name"></h2><p id="alerts"></p><hr><h2>本轮商店</h2><p id="shop"></p><hr><h2>推荐目标 · 尚未持有</h2><p id="targets"></p><details><summary>查看两站长局统计</summary><p id="details"></p><small>MS 为 MidwayStats，DCP 为 DotaCounterPick。两者数据可能重叠。</small></details><h2>纪念品参考</h2><p id="souvenir"></p><h2>强化优先参考</h2><p id="augment"></p><h2>常见前六级加点</h2><p id="skills"></p><hr><small id="dates"></small><p><small>终装数据来自 30 分钟以上对局。建议结合规则与统计倾向，没有按难度拆分的逐回合胜率。仅对比可独立购买的单件，选完后更新库存和金币。</small></p></section></main>
+<label>当前商店 · 每行一个货位，可同名，价格未知时保留等号<textarea id="offers" rows="3" placeholder="Ballista=1800"></textarea></label>
+<details><summary>装备实例与特殊报价（高级）</summary>
+<label>详细背包记录（JSON 数组，填写后以此为准）<textarea id="inventory" rows="3" placeholder='[{"entity_id":"Dragon Lance","location":"main","slot":0}]'></textarea></label>
+<p><small>可选属性：uid、location（main/backpack/stash）、slot、socket_capacity、augments、negative_effects、due_room。</small></p>
+<label>详细货位记录（JSON 数组，填写后以此为准）<textarea id="structured_offers" rows="3" placeholder='[{"slot_id":"s1","entity_id":"Ballista","price":1800}]'></textarea></label>
+<p><small>可选属性：pinned、actions、augments、already_discounted。实付款可直接填入 price。</small></p>
+<label>诅咒记录（JSON 数组）<textarea id="curses" rows="2" placeholder='[{"curse_id":"c1","name":"邪异","location":"backpack","price":300}]'></textarea></label>
+<label>默认单项净化报价<input id="cleanse_price" type="number" min="0"></label>
+</details>
+<label><input id="pause" type="checkbox">战斗中 / 暂停建议</label>
+<button id="panel" disabled>打开联动面板</button> <button id="undo" disabled>撤销上一有效输入</button> <button id="audit" disabled>核对本局记录</button> <button onclick="location.reload()">重置本局</button><p id="audit_result"></p>
+<details><summary>本地研究记录（可选）</summary>
+<label><input type="checkbox" id="research_opt_in">同意将手动确认的行动前状态保存到本地研究文件</label>
+<label>实际选择<select id="research_action"><option value="buy">购买</option><option value="craft">合成</option><option value="pin">钉住</option><option value="skip">跳过</option><option value="refresh">刷新</option><option value="buy_life">补命</option><option value="cleanse">净化</option></select></label>
+<label>所选货位（逗号分隔）<input id="research_slots" placeholder="s1,s2"></label>
+<button id="record_action">记录行动前选择</button>
+<label>比赛 ID<input id="match_id" inputmode="numeric"></label><label>人工确认结果<select id="match_outcome"><option value="">未知</option><option value="true">胜利</option><option value="false">失败</option></select></label>
+<button id="associate_match">关联本局比赛</button><p id="research_status"></p>
+</details></section>
+<section><h2 id="name"></h2><p id="alerts"></p><hr><h2>本轮决策</h2><p id="budget"></p><details><summary>单件价格参考</summary><p id="shop"></p></details><hr><h2>当前构筑路线</h2><p id="build"></p><details id="build_reference" hidden><summary>Build 配装参考</summary><p id="build_reference_text"></p><a id="build_reference_source" target="_blank" rel="noopener noreferrer" style="color:#81e7c4">查看该英雄的 Build 原页</a></details><h2>队伍分工</h2><p id="team"></p><h2>NPC 与回合</h2><p id="round"></p><p id="npcs"></p><h2>孔位与净化</h2><p id="sockets"></p><hr><h2>统计推荐目标 · 尚未持有</h2><p id="targets"></p><details><summary>查看两站长局统计</summary><p id="details"></p><small>MS 为 MidwayStats，DCP 为 DotaCounterPick。两者数据可能重叠。</small></details><h2>纪念品参考</h2><p id="souvenir"></p><h2>强化优先参考</h2><p id="augment"></p><h2>常见前六级加点</h2><p id="skills"></p><hr><small id="dates"></small><p><small>终装数据来自 30 分钟以上对局。建议结合规则与统计倾向，每次实际选择后更新库存和金币。多条方案互斥，不能合计余额。</small></p></section></main>
 <script>
 const el=id=>document.getElementById(id),list=id=>el(id).value.split('\n').map(x=>x.trim()).filter(Boolean);
 function fill(id,pairs){let v=el(id).value;el(id).replaceChildren(...pairs.map(([k,t])=>new Option(t,k)));if(pairs.some(p=>p[0]===v))el(id).value=v}
-let rev=0;
+let rev=0, run, channel, shelf=0, lastShelf;
+async function post(path,data){
+ const res=await fetch(path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+ const result=await res.json();
+ if(result.error)throw Error(result.error);
+ return result
+}
+function clearOutput(){
+ for(let k of ['name','alerts','shop','budget','build','team','round','npcs','npc_candidates','sockets','targets','souvenir','augment','skills','details','dates'])el(k).textContent=''
+ el('build_reference').hidden=true;
+ el('build_reference_text').textContent='';
+ el('build_reference_source').removeAttribute('href');
+}
+function renderBuildReference(data){
+ if(!data)return;
+ const frequencies=items=>items.map(({name,share})=>`${name} ${share}%`).join(' / ');
+ const combos=data.combos.map(({souvenirs,seen,gear})=>
+  `${souvenirs.join(' + ')} · ${seen}/${data.winning_builds} 局${gear.length?` · 常搭 ${gear.join(' + ')}`:''}`);
+ el('build_reference_text').textContent=[
+  `${data.source} · 公开胜局 ${data.winning_builds} 局 · 截至 ${data.date} · ${data.game_data}`,
+  '成装出现率 · '+frequencies(data.items),
+  '古董出现率 · '+frequencies(data.antiques),
+  '常见纪念品 · '+data.souvenirs.join(' / '),
+  ...(combos.length?['纪念品组合',...combos]:[]),
+ ].join('\n');
+ el('build_reference_source').href=data.source_url;
+ el('build_reference').hidden=false;
+}
+function renderDecision(d){
+ const b=d.budget;
+ if(b){
+  const plans=[b.primary,b.secondary].filter(Boolean);
+  el('budget').textContent=[...plans.map((p,i)=>`${i?'次选':'首选'}：${p.summary}\n${p.reason}\n${p.steps.map(s=>`${s.label}${s.cost==null?'':' · '+s.cost+' 金'}${s.balance_after==null?'':' · 余 '+s.balance_after+' 金'}`).join(' → ')}`),...(b.blocked_reasons||[]),...(b.recompute_triggers||[])].join('\n');
+ }
+ const route=d.build;
+ if(route)el('build').textContent=[route.active_route.name,'目标：'+route.adjusted_targets.join(' / '),'技能：'+route.adjusted_skills.join(' → '),...route.reasons,...route.gaps].join('\n');
+ renderBuildReference(d.build_reference);
+ if(d.team)el('team').textContent=d.team.guidance.join('\n');
+ if(d.round)el('round').textContent=[...d.round.checklist,...d.round.warnings].join('\n');
+ el('npcs').textContent=(d.npcs||[]).map(n=>[n.name_zh,n.action,n.reason,n.cost_summary,n.risk_warning].filter(Boolean).join(' · ')).join('\n');
+ el('npc_candidates').textContent=(d.npc_candidates||[]).map(n=>`${n.name_zh} (${n.npc_id})${n.required_fields.length?' · 需确认 '+n.required_fields.join(', '):''}`).join('\n');
+ if(d.sockets)el('sockets').textContent=[d.sockets.frog_message,d.sockets.life_action,...d.sockets.curse_actions,...d.sockets.warnings].filter(Boolean).join('\n')||'暂无孔位或净化建议';
+}
 async function refresh(){
- let stamp=++rev;
+ let stamp=++rev, sent=false;
+ clearOutput();channel.postMessage(stamp);
+ const key=JSON.stringify(['hero','room','offers','structured_offers'].map(id=>el(id).value));
+ if(key!==lastShelf){lastShelf=key;shelf++}
  try{
- let s={hero:el('hero').value,team:['a','b','c'].map(id=>el(id).value).filter(Boolean),skill:el('skill').value,owned:list('owned'),allied:list('allied'),offers:{}};
+ if(el('pause').checked){
+  el('alerts').textContent='已暂停，取消勾选后恢复建议';
+  sent=true;await post('/plan',{run_id:run,revision:stamp,clear:true});return
+ }
+ let s={hero:el('hero').value,team:['a','b','c'].map(id=>el(id).value).filter(Boolean),skill:el('skill').value,owned:list('owned'),allied:list('allied'),offers:[],run_id:run,revision:stamp,shop_revision:shelf};
  if(new Set([s.hero,...s.team]).size!==1+s.team.length)throw Error('英雄与队友不能重复');
- for(let id of ['room','difficulty','gold','life','slots','book']){s[id]=el(id).value===''?null:Number(el(id).value);if(!el(id).checkValidity())throw Error('检查数值范围')}
- for(let id of ['key','hidden','missing','frog'])s[id]=el(id).checked;
- for(let line of list('offers')){let m=line.match(/^(.+?)\s*=\s*(\d+)$/);if(!m||m[1] in s.offers)throw Error('商店每行填 名称=价格，避免重复');s.offers[m[1]]=Number(m[2])}
- const d=await (await fetch('/plan',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(s)})).json();
- if(stamp!==rev)return;if(d.error)throw Error(d.error);
- el('sync').textContent=d.status;el('name').textContent=d.hero+' · R'+s.room;
+ for(let id of ['room','difficulty','gold','life','slots','book','free_slots','refresh_cost','pin_cost','lives','cap','cleanse_price']){s[id]=el(id).value===''?null:Number(el(id).value);if(!el(id).checkValidity())throw Error('检查数值范围')}
+ for(let id of ['key','hidden','missing','frog','route_locked','shop_complete'])s[id]=el(id).checked;
+ s.souvenir=el('souvenir_choice').value.trim()||null;
+ s.stage=el('stage').value||null;
+ for(let key of ['book_delivered','delivery_failed','teleported_hidden'])s[key]=el('hidden_progress').value===key;
+ if(el('npc_observations').value.trim())s.npc_observations=JSON.parse(el('npc_observations').value);
+ if(el('structured_offers').value.trim())s.offers=JSON.parse(el('structured_offers').value);
+ else for(let line of list('offers')){
+  let m=line.match(/^([^=]+?)\s*=\s*(\d*)$/);
+  if(!m)throw Error('商店每行填 名称=价格');
+  s.offers.push({slot_id:'s'+(s.offers.length+1),entity_id:m[1].trim(),price:m[2]===''?null:Number(m[2])})
+ }
+ for(let key of ['inventory','curses'])if(el(key).value.trim())s[key]=JSON.parse(el(key).value);
+ sent=true;
+ const d=await post('/plan',s);
+ if(stamp!==rev||d.stale||d.revision!==stamp||d.run_id!==run)return;
+ showResult(d,s.room);
+ }catch(e){
+  if(!sent)post('/plan',{run_id:run,revision:stamp,clear:true}).catch(()=>{});
+  if(stamp===rev){clearOutput();el('alerts').textContent=e.message}
+ }
+}
+function showResult(d,room){
+ el('undo').disabled=!d.can_undo;
+ el('sync').textContent=d.status;el('name').textContent=d.hero+' · R'+room;
  el('alerts').textContent=d.messages.join('\n');
- el('shop').textContent=d.picks.map(row=>row.join(' · ')).join('\n')||'当前无待比较的商店商品';
+ renderDecision(d);
+ el('shop').textContent=d.choices.map(x=>[x.slot_id,x.entity_id,(x.price??'待确认')+' 金',x.decision,x.reason].join(' · ')).join('\n')||'当前无待比较的商店商品';
  for(let k of ['targets','souvenir','augment','skills'])el(k).textContent=d[k].slice(0,k==='souvenir'?3:6).join(k==='skills'?' → ':'\n');
  el('details').textContent=d.details.join('\n');el('dates').textContent='MidwayStats '+d.dates[0]+' / DotaCounterPick '+d.dates[1];
  fill('catalog',d.catalog.map(x=>[x,x]));fill('skill',[['','按常见度'],...[...new Set(d.skills)].map(x=>[x,x])])
- }catch(e){if(stamp===rev){el('alerts').textContent=e.message;for(let k of ['name','shop','targets','souvenir','augment','skills','details'])el(k).textContent=''}}
+}
+function restoreForm(s){
+ for(let id of ['hero','room','difficulty','gold','life','slots','book','free_slots','refresh_cost','pin_cost','lives','cap','stage','cleanse_price'])el(id).value=s[id]??'';
+ for(let [i,id] of ['a','b','c'].entries())el(id).value=s.team?.[i]||'';
+ for(let id of ['key','hidden','missing','frog','route_locked','shop_complete'])el(id).checked=!!s[id];
+ for(let id of ['owned','allied'])el(id).value=(s[id]||[]).join('\n');
+ el('souvenir_choice').value=s.souvenir||'';
+ el('hidden_progress').value=['book_delivered','delivery_failed','teleported_hidden'].find(k=>s[k])||'';
+ el('npc_observations').value=s.npc_observations?JSON.stringify(s.npc_observations,null,2):'';
+ for(let key of ['inventory','curses'])el(key).value=s[key]?JSON.stringify(s[key],null,2):'';
+ let offers=Array.isArray(s.offers)?s.offers:[];
+ let structured=offers.some((o,i)=>o.pinned!=null||o.actions!=null||o.augments!=null||o.already_discounted!=null||o.slot_id!==`s${i+1}`);
+ el('structured_offers').value=structured?JSON.stringify(offers,null,2):'';
+ el('offers').value=structured?'':offers.map(o=>`${o.entity_id}=${o.price??''}`).join('\n');
+ el('pause').checked=false;
+ shelf=s.shop_revision;lastShelf=JSON.stringify(['hero','room','offers','structured_offers'].map(id=>el(id).value));
 }
 async function start(){
+ run=(await post('/run',{desktop:new URLSearchParams(location.hash.slice(1)).get('desktop')})).run_id;
+ channel=new BroadcastChannel(run);
+ el('panel').disabled=false;
+ el('audit').disabled=false;
+ el('undo').onclick=async()=>{
+  const stamp=++rev;channel.postMessage(stamp);clearOutput();el('undo').disabled=true;
+  try{
+   const result=await post('/plan',{run_id:run,revision:stamp,undo:true});
+   if(stamp!==rev||result.stale)return;
+   restoreForm(result.restored_input);showResult(result,result.room);el('skill').value=result.restored_input.skill||'';
+  }catch(e){if(stamp===rev)el('alerts').textContent=e.message}
+ };
+ el('audit').onclick=async()=>{
+  try{const a=await post('/history',{run_id:run});el('audit_result').textContent=`已回放 ${a.applied} 个手动状态事件，拒绝 ${a.rejected}，误扣款 ${a.mis_deductions}，重复购买 ${a.duplicate_buys}`}
+  catch(e){el('audit_result').textContent=e.message}
+ };
+ el('record_action').onclick=async()=>{
+  try{
+   const r=await post('/research/record',{run_id:run,revision:rev,opt_in:el('research_opt_in').checked,action:el('research_action').value,slot_ids:el('research_slots').value.split(',').map(x=>x.trim()).filter(Boolean)});
+   el('research_status').textContent='行动前记录已保存 · '+r.record_id;
+  }catch(e){el('research_status').textContent=e.message}
+ };
+ el('associate_match').onclick=async()=>{
+  try{
+   const outcome=el('match_outcome').value;
+   const r=await post('/research/associate',{run_id:run,opt_in:el('research_opt_in').checked,match_id:el('match_id').value.trim(),won:outcome===''?null:outcome==='true'});
+   el('research_status').textContent=`已关联 ${r.associated} 项记录`;
+  }catch(e){el('research_status').textContent=e.message}
+ };
+ el('panel').onclick=()=>window.open('/panel#'+run,'panel'+run,'popup,width=360,height=460');
+ window.addEventListener('pagehide',()=>navigator.sendBeacon('/end',new Blob([JSON.stringify({run_id:run})],{type:'application/json'})));
+ window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
  let h=await (await fetch('/heroes')).json(),p=Object.entries(h).map(([k,v])=>[k,v[0]]);
  fill('hero',p);for(let id of ['a','b','c'])fill(id,[['','队友 · 待选'],...p]);
- document.addEventListener('input',e=>{if(e.target.id==='catalog')return;
- if(e.target.id==='hero'){for(let k of ['owned','offers','skill'])el(k).value='';el('frog').checked=false}
- if(e.target.id==='room')el('offers').value='';
+ document.addEventListener('input',e=>{if(['catalog','research_opt_in','research_action','research_slots','match_id','match_outcome'].includes(e.target.id))return;
+ if(e.target.id==='hero'){for(let k of ['owned','offers','inventory','structured_offers','skill','souvenir_choice','npc_observations','hidden_progress','slots','free_slots','refresh_cost','pin_cost','lives','cap','curses','cleanse_price'])el(k).value='';for(let k of ['frog','key','hidden','missing','route_locked','shop_complete'])el(k).checked=false}
+ if(e.target.id==='room'){for(let k of ['offers','structured_offers','npc_observations','refresh_cost','pin_cost','stage','cleanse_price'])el(k).value='';el('shop_complete').checked=false}
+ if(['offers','structured_offers'].includes(e.target.id))el('shop_complete').checked=false;
  if(['a','b','c'].includes(e.target.id))el('allied').value='';
  refresh()});
- for(const [id,k] of [['own','owned'],['ally','allied'],['offer','offers']])el(id).onclick=()=>{el(k).value+=(el(k).value?'\n':'')+el('catalog').value+(k==='offers'?'=':'');el(k).focus();refresh()};
- refresh();setInterval(refresh,15000)
-}start()
+ for(const [id,k] of [['own','owned'],['ally','allied'],['offer','offers']])el(id).onclick=()=>{
+  const name=el('catalog').value;
+  const advanced={owned:'inventory',offers:'structured_offers'}[k];
+  if(advanced&&el(advanced).value.trim()){
+   try{
+    const rows=JSON.parse(el(advanced).value);
+    const row={entity_id:name};
+    if(k==='offers'){let slot=1;while(rows.some(x=>x.slot_id===`s${slot}`))slot++;Object.assign(row,{slot_id:`s${slot}`,price:null})}
+    rows.push(row);el(advanced).value=JSON.stringify(rows,null,2);el(advanced).focus();
+   }catch(e){el('alerts').textContent=e.message;return}
+  }else{el(k).value+=(el(k).value?'\n':'')+name+(k==='offers'?'=':'');el(k).focus()}
+  if(k==='offers')el('shop_complete').checked=false;
+  refresh();
+ };
+ refresh();
+ setInterval(async()=>{
+  try{el('sync').textContent=(await post('/heartbeat',{run_id:run,revision:rev})).status}
+  catch(e){el('sync').textContent=e.message}
+ },10000)
+}start().catch(e=>el("sync").textContent=e.message)
 </script></html>

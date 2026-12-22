@@ -1,0 +1,119 @@
+{
+  "hero": "void-spirit",
+  "difficulty": 5,
+  "source_directory": "Test picture",
+  "frames": [
+    {
+      "image": "Screenshot 2026-12-22 054033.png",
+      "stage_label": "关卡 1-3",
+      "room": 3,
+      "gold": 1538,
+      "free_slots": 4,
+      "offers": [
+        ["col1-row1", "Mithril Hammer", "秘银锤", 1600],
+        ["col1-row2", "Ogre Axe", "食人魔之斧", 1500],
+        ["deal1", "Aghanim's Shard", "阿哈利姆魔晶", 1050]
+      ]
+    },
+    {
+      "image": "Screenshot 2026-12-22 054102.png",
+      "stage_label": "第1关: 终章",
+      "room": 4,
+      "gold": 1869,
+      "free_slots": 4,
+      "offers": [
+        ["col2-row2", "Belt of Strength", "力量腰带", 338],
+        ["col3-row1", "Point Booster", "精气之球", 900],
+        ["col4-row1", "Mithril Hammer", "秘银锤", 1600]
+      ]
+    },
+    {
+      "image": "Screenshot 2026-12-22 054158.png",
+      "stage_label": "关卡 2-1",
+      "room": 6,
+      "gold": 6248,
+      "free_slots": 3,
+      "offers": [
+        ["col2-row2", "Staff of Wizardry", "魔力法杖", 1000],
+        ["deal1", "Dagon (Level 5)", "达贡之神力", 5550],
+        ["deal2", "Overwhelming Blink", "盛势闪光", 5100]
+      ]
+    },
+    {
+      "image": "Screenshot 2026-12-22 054222.png",
+      "stage_label": "关卡 2-2",
+      "room": 7,
+      "gold": 2460,
+      "free_slots": 2,
+      "known_inventory": ["dagon_5"],
+      "offers": [
+        ["col2-scroll", "devils_will_scroll", "魔鬼意志专用卷轴（图标）", 1100],
+        ["deal1", "Radiance", "辉耀", 3525],
+        ["deal2", "Aghanim's Shard", "阿哈利姆魔晶", 1050]
+      ],
+      "craft_evidence": {
+        "target": "devils_will",
+        "slot": "col2-scroll",
+        "follow_up": "Screenshot 2026-12-22 054251.png",
+        "qualification": "前一帧全价 7400 的达贡报价与本帧已拥有、可购买的专用卷轴共同支持 5 级识别。后帧成品图标可见，实际操作过程未收录。"
+      }
+    },
+    {
+      "image": "Screenshot 2026-12-22 054251.png",
+      "stage_label": "关卡 2-3",
+      "room": 8,
+      "gold": 3535,
+      "free_slots": 2,
+      "known_inventory": ["devils_will", "Point Booster"],
+      "offers": [
+        ["col1-row1", "Reaver", "掠夺者之斧", 2800],
+        ["col4-row1", "Blade of Alacrity", "欢欣之刃", 750],
+        ["deal1", "Eul's Scepter of Divinity", "EUL的神圣法杖", 1950]
+      ]
+    },
+    {
+      "image": "Screenshot 2026-12-22 054318.png",
+      "stage_label": "第2关: 终章",
+      "room": 9,
+      "gold": 5814,
+      "free_slots": 0,
+      "offers": [
+        ["col1-row1", "Mithril Hammer", "秘银锤", 1850],
+        ["deal1", "Black King Bar", "黑皇杖", 3038],
+        ["deal2", "Aghanim's Scepter", "阿哈利姆神杖", 3150]
+      ]
+    },
+    {
+      "image": "Screenshot 2026-12-22 054347.png",
+      "stage_label": "第2关: 终章",
+      "room": 9,
+      "gold": 4839,
+      "free_slots": 0,
+      "known_inventory": ["sange", "vampire_fangs"],
+      "offers": [
+        ["col4-scroll", "paladin_sword_scroll", "骑士剑卷轴（图标）", 1000],
+        ["deal1", "Black King Bar", "黑皇杖", 3038],
+        ["deal2", "Aghanim's Scepter", "阿哈利姆神杖", 3150]
+      ],
+      "craft_evidence": {
+        "target": "paladin_sword",
+        "slot": "col4-scroll",
+        "follow_up": "Screenshot 2026-12-22 054518.png",
+        "qualification": "本帧两组件均显示已拥有，下一张商店帧中成品图标可见。实际操作过程未收录。"
+      }
+    },
+    {
+      "image": "Screenshot 2026-12-22 054518.png",
+      "stage_label": "关卡 3-1",
+      "room": 11,
+      "gold": 6953,
+      "free_slots": 0,
+      "known_inventory": ["devils_will", "paladin_sword", "Point Booster", "Aghanim's Scepter", "Blade of Alacrity"],
+      "offers": [
+        ["col1-row1", "Eaglesong", "鹰歌弓", 2800],
+        ["col4-row1", "Ring of Health", "治疗指环", 1200],
+        ["deal1", "Blink Dagger", "闪烁匕首", 1688]
+      ]
+    }
+  ]
+}

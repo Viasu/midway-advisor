@@ -1,0 +1,376 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "game_data": "7.42a-0f3150c9",
+  "published_wins": 2629,
+  "heroes": {
+    "arc-warden": {
+      "winning_builds": 66,
+      "antiques": [{"name": "Trident", "share": 53}, {"name": "Ballista", "share": 20}, {"name": "Treads of Ermacor", "share": 15}],
+      "items": [{"name": "Daedalus", "share": 64}, {"name": "Hydra's Breath", "share": 55}, {"name": "Aghanim's Scepter", "share": 39}, {"name": "Mjollnir", "share": 39}, {"name": "Aghanim's Shard", "share": 32}, {"name": "Satanic", "share": 32}],
+      "souvenirs": ["Blastfire Wraith", "Double Bubble", "Attunement Core", "Flux Capacitor", "Side Gunner"],
+      "combos": [
+        {"souvenirs": ["Attunement Core", "Blastfire Wraith"], "seen": 6, "gear": ["Trident", "Aghanim's Scepter"]},
+        {"souvenirs": ["Blastfire Wraith", "Gatling Core"], "seen": 6, "gear": ["Paladin Sword", "Daedalus"]},
+        {"souvenirs": ["Blastfire Wraith", "Side Gunner"], "seen": 4, "gear": ["Trident", "Daedalus"]},
+        {"souvenirs": ["Blastfire Wraith", "Slyrak's Heart"], "seen": 3, "gear": ["Trident", "Daedalus"]}
+      ]
+    },
+    "axe": {
+      "winning_builds": 111,
+      "antiques": [{"name": "Treads of Ermacor", "share": 43}, {"name": "Arcanist's Armor", "share": 27}, {"name": "Giant's Ring", "share": 16}],
+      "items": [{"name": "Aghanim's Scepter", "share": 66}, {"name": "Ristul's Devotion", "share": 46}, {"name": "Aghanim's Shard", "share": 31}, {"name": "Shiva's Guard", "share": 23}, {"name": "Wind Waker", "share": 23}, {"name": "Sabatons of Mordiggian", "share": 21}],
+      "souvenirs": ["Raging Rotor", "Nothl Spear", "Rizzrak's Saw", "Nishai Totem", "Rigwarl's Backplate"],
+      "combos": [
+        {"souvenirs": ["Nothl Spear", "Raging Rotor"], "seen": 19, "gear": ["Arcanist's Armor", "Aghanim's Scepter"]},
+        {"souvenirs": ["Raging Rotor", "Rizzrak's Saw"], "seen": 15, "gear": ["Arcanist's Armor", "Aghanim's Scepter"]},
+        {"souvenirs": ["Nishai Totem", "Raging Rotor"], "seen": 12, "gear": ["Giant's Ring", "Aghanim's Scepter"]},
+        {"souvenirs": ["Raging Rotor", "Phoenix Ash"], "seen": 6, "gear": ["Treads of Ermacor", "Aghanim's Scepter"]}
+      ]
+    },
+    "bex": {
+      "winning_builds": 54,
+      "antiques": [{"name": "Trident", "share": 46}, {"name": "Spell Prism", "share": 43}, {"name": "Force Boots", "share": 26}],
+      "items": [{"name": "Aghanim's Shard", "share": 85}, {"name": "Octarine Core", "share": 46}, {"name": "Bloodstone", "share": 39}, {"name": "Wind Waker", "share": 35}, {"name": "Boots of Bearing", "share": 26}, {"name": "Ristul's Devotion", "share": 22}],
+      "souvenirs": ["Bloated Bilesac", "Engorger's Orb", "Curse Whistle", "Fertile Wraps", "Keen Beacon"],
+      "combos": [
+        {"souvenirs": ["Bloated Bilesac", "Fertile Wraps"], "seen": 6, "gear": ["Arcanist's Armor", "Octarine Core"]},
+        {"souvenirs": ["Bloated Bilesac", "Engorger's Orb"], "seen": 5, "gear": ["Spell Prism", "Bloodstone"]},
+        {"souvenirs": ["Bloated Bilesac", "Keen Beacon"], "seen": 4, "gear": ["Spell Prism", "Bloodstone"]},
+        {"souvenirs": ["Bloated Bilesac", "Ultimyr Hellchains"], "seen": 3, "gear": ["Timeless Relic", "Bloodstone"]}
+      ]
+    },
+    "crystal-maiden": {
+      "winning_builds": 70,
+      "antiques": [{"name": "Spell Prism", "share": 46}, {"name": "Force Boots", "share": 21}, {"name": "Wand of the Brine", "share": 16}],
+      "items": [{"name": "Aghanim's Shard", "share": 89}, {"name": "Octarine Core", "share": 63}, {"name": "Aghanim's Scepter", "share": 51}, {"name": "Boots of Bearing", "share": 44}, {"name": "Wind Waker", "share": 40}, {"name": "Guardian Greaves", "share": 16}],
+      "souvenirs": ["Keen Beacon", "Gorgon's Gem", "Miniature Igloo", "Arctic Coat", "Grand Magus Staff"],
+      "combos": [
+        {"souvenirs": ["Staff of the Scion", "Gorgon's Gem"], "seen": 5, "gear": ["Devil's Will", "Octarine Core"]},
+        {"souvenirs": ["Arctic Coat", "Grand Magus Staff"], "seen": 4, "gear": ["Wind Waker"]},
+        {"souvenirs": ["Keen Beacon", "Gorgon's Gem"], "seen": 4, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Staff of the Scion", "Frostburn Skull"], "seen": 3, "gear": ["Kaya and Sange"]}
+      ]
+    },
+    "dark-seer": {
+      "winning_builds": 53,
+      "antiques": [{"name": "Spell Prism", "share": 34}, {"name": "Force Boots", "share": 23}, {"name": "Timeless Relic", "share": 21}],
+      "items": [{"name": "Aghanim's Shard", "share": 66}, {"name": "Octarine Core", "share": 40}, {"name": "Aghanim's Scepter", "share": 38}, {"name": "Bloodstone", "share": 32}, {"name": "Ristul's Devotion", "share": 32}, {"name": "Boots of Bearing", "share": 30}],
+      "souvenirs": ["Pocket Mirror", "Frostburn Skull", "Nishai Totem", "Explosive Boots", "Gorgon's Gem"],
+      "combos": [
+        {"souvenirs": ["Frostburn Skull", "Gorgon's Gem"], "seen": 5, "gear": ["Force Boots", "Octarine Core"]},
+        {"souvenirs": ["Aggron's Lucky Tibia", "Pocket Mirror"], "seen": 4, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Pocket Mirror", "Veil of Avernus"], "seen": 4, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Staff of the Scion", "Pocket Mirror"], "seen": 3, "gear": ["Timeless Relic", "Boots of Bearing"]}
+      ]
+    },
+    "dawnbreaker": {
+      "winning_builds": 47,
+      "antiques": [{"name": "Treads of Ermacor", "share": 30}, {"name": "Vermillion Robe", "share": 19}, {"name": "Watcher's Gaze", "share": 19}],
+      "items": [{"name": "Aghanim's Shard", "share": 66}, {"name": "Daedalus", "share": 40}, {"name": "Ristul's Devotion", "share": 40}, {"name": "Sabatons of Mordiggian", "share": 40}, {"name": "Aghanim's Scepter", "share": 36}, {"name": "Satanic", "share": 30}],
+      "souvenirs": ["Sunward Armor", "Solar Battery", "Gleaming Hammer", "Pulsar Explosion", "Shadow Priest's Chasuble"],
+      "combos": [
+        {"souvenirs": ["Solar Battery", "Sunward Armor"], "seen": 7, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Gleaming Hammer", "Pulsar Explosion"], "seen": 4, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Axe", "Gleaming Hammer"], "seen": 2, "gear": ["Treads of Ermacor"]},
+        {"souvenirs": ["Axe", "Solar Battery"], "seen": 2, "gear": ["Treads of Ermacor"]}
+      ]
+    },
+    "dazzle": {
+      "winning_builds": 34,
+      "antiques": [{"name": "Trident", "share": 44}, {"name": "Spell Prism", "share": 41}, {"name": "Treads of Ermacor", "share": 24}],
+      "items": [{"name": "Octarine Core", "share": 82}, {"name": "Aghanim's Scepter", "share": 74}, {"name": "Aghanim's Shard", "share": 38}, {"name": "Wind Waker", "share": 35}, {"name": "Guardian Greaves", "share": 21}, {"name": "Daedalus", "share": 15}],
+      "souvenirs": ["Hexbloom Orchid", "Nothl Sigil", "Frogling Bell", "Aggron's Lucky Tibia", "Circlet of the Omniscience"],
+      "combos": [
+        {"souvenirs": ["Hexbloom Orchid", "Nothl Sigil"], "seen": 3, "gear": ["Trident", "Daedalus"]},
+        {"souvenirs": ["Frogling Bell", "Shopkeeper's Favor"], "seen": 2, "gear": ["Trident", "Aghanim's Scepter"]}
+      ]
+    },
+    "gyrocopter": {
+      "winning_builds": 122,
+      "antiques": [{"name": "Treads of Ermacor", "share": 37}, {"name": "Spell Prism", "share": 27}, {"name": "Ballista", "share": 20}],
+      "items": [{"name": "Daedalus", "share": 49}, {"name": "Hydra's Breath", "share": 38}, {"name": "Aghanim's Scepter", "share": 36}, {"name": "Octarine Core", "share": 36}, {"name": "Satanic", "share": 31}, {"name": "Aghanim's Shard", "share": 27}],
+      "souvenirs": ["Wingman's Badge", "Napalm Array", "Slyrak's Heart", "Aviator's Radio", "Jaw of the Vile"],
+      "combos": [
+        {"souvenirs": ["Aviator's Radio", "Wingman's Badge"], "seen": 8, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Aggron's Lucky Tibia", "Wingman's Badge"], "seen": 3, "gear": ["Spell Prism"]},
+        {"souvenirs": ["Slyrak's Heart", "Wingman's Badge"], "seen": 3, "gear": ["Hydra's Breath"]},
+        {"souvenirs": ["Frostburn Skull", "Wingman's Badge"], "seen": 3, "gear": ["Spell Prism", "Octarine Core"]}
+      ]
+    },
+    "hoodwink": {
+      "winning_builds": 132,
+      "antiques": [{"name": "Treads of Ermacor", "share": 53}, {"name": "Watcher's Gaze", "share": 39}, {"name": "Ballista", "share": 29}],
+      "items": [{"name": "Daedalus", "share": 85}, {"name": "Hydra's Breath", "share": 64}, {"name": "Mjollnir", "share": 54}, {"name": "Butterfly", "share": 27}, {"name": "Desolator", "share": 17}, {"name": "Yasha and Kaya", "share": 12}],
+      "souvenirs": ["Seed Repeater", "Conifer Caltrops", "Bandit's Net", "Nightsilver Glaive", "Claszureme Cloak"],
+      "combos": [
+        {"souvenirs": ["Bandit's Net", "Conifer Caltrops"], "seen": 14, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Conifer Caltrops", "Seed Repeater"], "seen": 10, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Claszureme Cloak", "Seed Repeater"], "seen": 8, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Nightsilver Glaive", "Seed Repeater"], "seen": 8, "gear": ["Watcher's Gaze", "Daedalus"]}
+      ]
+    },
+    "invoker": {
+      "winning_builds": 45,
+      "antiques": [{"name": "Trident", "share": 47}, {"name": "Spell Prism", "share": 36}, {"name": "Ballista", "share": 27}],
+      "items": [{"name": "Aghanim's Shard", "share": 67}, {"name": "Octarine Core", "share": 49}, {"name": "Wind Waker", "share": 36}, {"name": "Aghanim's Scepter", "share": 33}, {"name": "Bloodstone", "share": 20}, {"name": "Bloodthorn", "share": 13}],
+      "souvenirs": ["Gaster's Focusing Lens", "Ultimyr Hellchains", "Buluphont's Aureal Halo", "Sadron's Fourfold Splinter", "Sol Apex Mirror"],
+      "combos": [
+        {"souvenirs": ["Ultimyr Hellchains", "Gorgon's Gem"], "seen": 4, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Ultimyr Hellchains", "Frostburn Skull"], "seen": 3, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Ultimyr Hellchains", "Buluphont's Aureal Halo"], "seen": 3, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Frostburn Skull", "Gorgon's Gem"], "seen": 3, "gear": ["Spell Prism", "Octarine Core"]}
+      ]
+    },
+    "keeper-of-the-light": {
+      "winning_builds": 40,
+      "antiques": [{"name": "Spell Prism", "share": 42}, {"name": "Trident", "share": 30}, {"name": "Wand of the Brine", "share": 18}],
+      "items": [{"name": "Aghanim's Shard", "share": 80}, {"name": "Octarine Core", "share": 60}, {"name": "Aghanim's Scepter", "share": 35}, {"name": "Boots of Bearing", "share": 30}, {"name": "Ristul's Devotion", "share": 30}, {"name": "Wind Waker", "share": 30}],
+      "souvenirs": ["Wizard's Staff", "Keen Beacon", "Prayer Beads", "Aggron's Lucky Tibia", "Celestial Saddle"],
+      "combos": [
+        {"souvenirs": ["Aggron's Lucky Tibia", "Wizard's Staff"], "seen": 3, "gear": ["Apex"]},
+        {"souvenirs": ["Keen Beacon", "Wizard's Staff"], "seen": 3, "gear": ["Trident"]},
+        {"souvenirs": ["Prayer Beads", "Wizard's Staff"], "seen": 3, "gear": ["Force Boots", "Octarine Core"]},
+        {"souvenirs": ["Celestial Saddle", "Prayer Beads"], "seen": 2, "gear": ["Force Boots"]}
+      ]
+    },
+    "kez": {
+      "winning_builds": 60,
+      "antiques": [{"name": "Treads of Ermacor", "share": 63}, {"name": "Trident", "share": 48}, {"name": "Watcher's Gaze", "share": 42}],
+      "items": [{"name": "Daedalus", "share": 82}, {"name": "Satanic", "share": 52}, {"name": "Aghanim's Scepter", "share": 30}, {"name": "Aghanim's Shard", "share": 22}, {"name": "Butterfly", "share": 22}, {"name": "Moon Shard", "share": 15}],
+      "souvenirs": ["Yurnero's Katana", "Aziyog Scythe", "Resonant Uchigatana", "Azwraith's Spear", "Nishai Totem"],
+      "combos": [
+        {"souvenirs": ["Yurnero's Katana", "Aziyog Scythe"], "seen": 3, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Yurnero's Katana", "Azwraith's Spear"], "seen": 3, "gear": ["Trident", "Daedalus"]},
+        {"souvenirs": ["Aziyog Scythe", "Resonant Uchigatana"], "seen": 3, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Adept's Talon", "Yurnero's Katana"], "seen": 2, "gear": ["Treads of Ermacor", "Aghanim's Scepter"]}
+      ]
+    },
+    "kunkka": {
+      "winning_builds": 117,
+      "antiques": [{"name": "Spell Prism", "share": 38}, {"name": "Treads of Ermacor", "share": 19}, {"name": "Timeless Relic", "share": 12}],
+      "items": [{"name": "Aghanim's Scepter", "share": 63}, {"name": "Octarine Core", "share": 54}, {"name": "Ristul's Devotion", "share": 45}, {"name": "Sabatons of Mordiggian", "share": 31}, {"name": "Daedalus", "share": 29}, {"name": "Aghanim's Shard", "share": 23}],
+      "souvenirs": ["Captain's Wheel", "Claddish Cutlass", "Tiny Boat", "Nishai Totem", "Sea Legs"],
+      "combos": [
+        {"souvenirs": ["Captain's Wheel", "Tiny Boat"], "seen": 11, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Captain's Wheel", "Sea Legs"], "seen": 5, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Captain's Wheel", "Grand Magus Staff"], "seen": 4, "gear": ["Octarine Core"]},
+        {"souvenirs": ["Claddish Cutlass", "Fishing Pole"], "seen": 4, "gear": ["Watcher's Gaze", "Daedalus"]}
+      ]
+    },
+    "largo": {
+      "winning_builds": 28,
+      "antiques": [{"name": "Arcanist's Armor", "share": 25}, {"name": "Vermillion Robe", "share": 14}, {"name": "Paladin Sword", "share": 11}],
+      "items": [{"name": "Aghanim's Scepter", "share": 75}, {"name": "Aghanim's Shard", "share": 71}, {"name": "Guardian Greaves", "share": 50}, {"name": "Ristul's Devotion", "share": 43}, {"name": "Kaya and Sange", "share": 39}, {"name": "Octarine Core", "share": 32}],
+      "souvenirs": ["Explosive Boots", "Stomping Metronome", "Frogling Flippers", "Circlet of the Omniscience", "Bottomless Gullet"],
+      "combos": [
+        {"souvenirs": ["Bottomless Gullet", "Frogling Flippers"], "seen": 2, "gear": ["Aghanim's Scepter"]},
+        {"souvenirs": ["Circlet of the Omniscience", "Stomping Metronome"], "seen": 2, "gear": ["Aghanim's Scepter"]},
+        {"souvenirs": ["Circlet of the Omniscience", "Veil of Avernus"], "seen": 2, "gear": ["Aghanim's Scepter"]}
+      ]
+    },
+    "legion-commander": {
+      "winning_builds": 160,
+      "antiques": [{"name": "Treads of Ermacor", "share": 37}, {"name": "Spell Prism", "share": 25}, {"name": "Watcher's Gaze", "share": 16}],
+      "items": [{"name": "Daedalus", "share": 49}, {"name": "Aghanim's Shard", "share": 45}, {"name": "Ristul's Devotion", "share": 33}, {"name": "Aghanim's Scepter", "share": 32}, {"name": "Sabatons of Mordiggian", "share": 32}, {"name": "Satanic", "share": 31}],
+      "souvenirs": ["Pyrebrand", "Commander's Warhorn", "Stonehall Gauntlet", "Bronze Legion Emblem", "Aggron's Lucky Tibia"],
+      "combos": [
+        {"souvenirs": ["Bronze Legion Emblem", "Stonehall Gauntlet"], "seen": 9, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Commander's Warhorn", "Stonehall Gauntlet"], "seen": 9, "gear": ["Havoc Hammer", "Satanic"]},
+        {"souvenirs": ["Bronze Legion Emblem", "Commander's Warhorn"], "seen": 6, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Commander's Warhorn", "Pyrebrand"], "seen": 5, "gear": ["Sabatons of Mordiggian"]}
+      ]
+    },
+    "lina": {
+      "winning_builds": 117,
+      "antiques": [{"name": "Spell Prism", "share": 30}, {"name": "Treads of Ermacor", "share": 26}, {"name": "Force Boots", "share": 18}],
+      "items": [{"name": "Octarine Core", "share": 50}, {"name": "Aghanim's Shard", "share": 38}, {"name": "Aghanim's Scepter", "share": 37}, {"name": "Yasha and Kaya", "share": 31}, {"name": "Daedalus", "share": 24}, {"name": "Hydra's Breath", "share": 18}],
+      "souvenirs": ["Dragon Wings", "Splintered Bolt", "Brightest Core", "Smoldering Soul", "Aggron's Lucky Tibia"],
+      "combos": [
+        {"souvenirs": ["Brightest Core", "Dragon Wings"], "seen": 6, "gear": ["Ballista", "Octarine Core"]},
+        {"souvenirs": ["Aggron's Lucky Tibia", "Splintered Bolt"], "seen": 5, "gear": ["Timeless Relic", "Aghanim's Scepter"]},
+        {"souvenirs": ["Staff of the Scion", "Dragon Wings"], "seen": 4, "gear": ["Force Boots", "Octarine Core"]},
+        {"souvenirs": ["Grand Magus Staff", "Dragon Wings"], "seen": 3, "gear": ["Treads of Ermacor", "Aghanim's Scepter"]}
+      ]
+    },
+    "marci": {
+      "winning_builds": 78,
+      "antiques": [{"name": "Treads of Ermacor", "share": 33}, {"name": "Spell Prism", "share": 27}, {"name": "Minotaur Horn", "share": 13}],
+      "items": [{"name": "Daedalus", "share": 78}, {"name": "Aghanim's Scepter", "share": 67}, {"name": "Aghanim's Shard", "share": 63}, {"name": "Sabatons of Mordiggian", "share": 42}, {"name": "Satanic", "share": 31}, {"name": "Sange and Yasha", "share": 23}],
+      "souvenirs": ["Tempest Wraps", "Royal Escort Sash", "Springstep Boots", "Fishing Pole", "Flightless Tachi"],
+      "combos": [
+        {"souvenirs": ["Springstep Boots", "Tempest Wraps"], "seen": 8, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Aziyog Scythe", "Tempest Wraps"], "seen": 4, "gear": ["Daedalus"]},
+        {"souvenirs": ["Axe", "Tempest Wraps"], "seen": 3, "gear": ["Daedalus"]},
+        {"souvenirs": ["Razzil's Midas Tonic", "Veil of Avernus"], "seen": 3, "gear": ["Aghanim's Scepter"]}
+      ]
+    },
+    "mars": {
+      "winning_builds": 113,
+      "antiques": [{"name": "Spell Prism", "share": 58}, {"name": "Treads of Ermacor", "share": 27}, {"name": "Arcanist's Armor", "share": 18}],
+      "items": [{"name": "Aghanim's Scepter", "share": 86}, {"name": "Aghanim's Shard", "share": 50}, {"name": "Ristul's Devotion", "share": 50}, {"name": "Sabatons of Mordiggian", "share": 29}, {"name": "Octarine Core", "share": 24}, {"name": "Wind Waker", "share": 20}],
+      "souvenirs": ["Colosseum", "Legion Standard", "Boomstick", "Nishai Totem", "Total Rebuke"],
+      "combos": [
+        {"souvenirs": ["Frogling Bell", "Legion Standard"], "seen": 7, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Colosseum", "Legion Standard"], "seen": 5, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Colosseum", "Frogling Bell"], "seen": 4, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Boomstick", "Colosseum"], "seen": 3, "gear": ["Spell Prism", "Aghanim's Scepter"]}
+      ]
+    },
+    "mirana": {
+      "winning_builds": 30,
+      "antiques": [{"name": "Treads of Ermacor", "share": 43}, {"name": "Trident", "share": 27}, {"name": "Slippers of the Abyss", "share": 17}],
+      "items": [{"name": "Daedalus", "share": 67}, {"name": "Mjollnir", "share": 47}, {"name": "Hydra's Breath", "share": 43}, {"name": "Satanic", "share": 33}, {"name": "Aghanim's Shard", "share": 30}, {"name": "Octarine Core", "share": 17}],
+      "souvenirs": ["Starcaller's Sight", "Sunburst Quiver", "Moonstrider Saddle", "Gatling Core", "Moonlit Fletching"],
+      "combos": [
+        {"souvenirs": ["Moonstrider Saddle", "Sunburst Quiver"], "seen": 3, "gear": ["Daedalus"]},
+        {"souvenirs": ["Paragon's Hammer", "Sunburst Quiver"], "seen": 2, "gear": []},
+        {"souvenirs": ["Shopkeeper's Favor", "Sunburst Quiver"], "seen": 2, "gear": ["Daedalus"]},
+        {"souvenirs": ["Strygwyr's Tooth", "Slom Whistle"], "seen": 2, "gear": []}
+      ]
+    },
+    "muerta": {
+      "winning_builds": 139,
+      "antiques": [{"name": "Ballista", "share": 40}, {"name": "Treads of Ermacor", "share": 37}, {"name": "Slippers of the Abyss", "share": 27}],
+      "items": [{"name": "Daedalus", "share": 87}, {"name": "Mjollnir", "share": 63}, {"name": "Hydra's Breath", "share": 55}, {"name": "Parasma", "share": 33}, {"name": "Aghanim's Shard", "share": 15}, {"name": "Yasha and Kaya", "share": 12}],
+      "souvenirs": ["Gatling Core", "Veilwalker's Shroud", "Deadeye Flintlocks", "Olympian Gauntlets", "Side Gunner"],
+      "combos": [
+        {"souvenirs": ["Gatling Core", "Veilwalker's Shroud"], "seen": 13, "gear": ["Ballista", "Daedalus"]},
+        {"souvenirs": ["Gatling Core", "Side Gunner"], "seen": 8, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Deadeye Flintlocks", "Gatling Core"], "seen": 6, "gear": ["Ballista", "Daedalus"]},
+        {"souvenirs": ["Deadeye Flintlocks", "Gorgon's Gem"], "seen": 5, "gear": ["Ballista", "Daedalus"]}
+      ]
+    },
+    "oracle": {
+      "winning_builds": 32,
+      "antiques": [{"name": "Spell Prism", "share": 72}, {"name": "Arcanist's Armor", "share": 28}, {"name": "Trident", "share": 28}],
+      "items": [{"name": "Octarine Core", "share": 78}, {"name": "Aghanim's Shard", "share": 69}, {"name": "Aghanim's Scepter", "share": 44}, {"name": "Guardian Greaves", "share": 31}, {"name": "Wind Waker", "share": 25}, {"name": "Boots of Bearing", "share": 19}],
+      "souvenirs": ["False Prophet's Manuscripts", "Keen Beacon", "Flameweaver's Spark", "Fatespinner's Threads", "Wheel of Fortune"],
+      "combos": [
+        {"souvenirs": ["Staff of the Scion", "Fatespinner's Threads"], "seen": 2, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Keen Beacon", "False Prophet's Manuscripts"], "seen": 2, "gear": ["Spell Prism"]},
+        {"souvenirs": ["False Prophet's Manuscripts", "Fatespinner's Threads"], "seen": 2, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["False Prophet's Manuscripts", "Flameweaver's Spark"], "seen": 2, "gear": ["Arcanist's Armor", "Octarine Core"]}
+      ]
+    },
+    "snapfire": {
+      "winning_builds": 170,
+      "antiques": [{"name": "Ballista", "share": 38}, {"name": "Treads of Ermacor", "share": 36}, {"name": "Watcher's Gaze", "share": 35}],
+      "items": [{"name": "Daedalus", "share": 91}, {"name": "Hydra's Breath", "share": 42}, {"name": "Satanic", "share": 38}, {"name": "Desolator", "share": 25}, {"name": "Mjollnir", "share": 24}, {"name": "Octarine Core", "share": 21}],
+      "souvenirs": ["Spread Shooter", "Nightsilver Glaive", "Autocannon", "Dragon Shells", "Aggron's Lucky Tibia"],
+      "combos": [
+        {"souvenirs": ["Nightsilver Glaive", "Spread Shooter"], "seen": 11, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Aggron's Lucky Tibia", "Spread Shooter"], "seen": 6, "gear": ["Ballista", "Daedalus"]},
+        {"souvenirs": ["Autocannon", "Spread Shooter"], "seen": 6, "gear": ["Slippers of the Abyss", "Daedalus"]},
+        {"souvenirs": ["Dragon Shells", "Spread Shooter"], "seen": 6, "gear": ["Watcher's Gaze", "Daedalus"]}
+      ]
+    },
+    "sniper": {
+      "winning_builds": 208,
+      "antiques": [{"name": "Treads of Ermacor", "share": 44}, {"name": "Ballista", "share": 25}, {"name": "Watcher's Gaze", "share": 22}],
+      "items": [{"name": "Daedalus", "share": 80}, {"name": "Hydra's Breath", "share": 68}, {"name": "Aghanim's Shard", "share": 41}, {"name": "Satanic", "share": 37}, {"name": "Aghanim's Scepter", "share": 26}, {"name": "Mjollnir", "share": 25}],
+      "souvenirs": ["Training Scope", "Drum Magazine", "Gatling Core", "Flak Bombs", "Flightless Tachi"],
+      "combos": [
+        {"souvenirs": ["Drum Magazine", "Gatling Core"], "seen": 8, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Drum Magazine", "Flightless Tachi"], "seen": 7, "gear": ["Ballista", "Daedalus"]},
+        {"souvenirs": ["Drum Magazine", "Paragon's Hammer"], "seen": 6, "gear": ["Treads of Ermacor", "Daedalus"]},
+        {"souvenirs": ["Drum Magazine", "Nightsilver Glaive"], "seen": 6, "gear": ["Treads of Ermacor", "Daedalus"]}
+      ]
+    },
+    "spirit-breaker": {
+      "winning_builds": 40,
+      "antiques": [{"name": "Trident", "share": 55}, {"name": "Slippers of the Abyss", "share": 18}, {"name": "Vermillion Robe", "share": 15}],
+      "items": [{"name": "Aghanim's Scepter", "share": 75}, {"name": "Sabatons of Mordiggian", "share": 62}, {"name": "Aghanim's Shard", "share": 42}, {"name": "Octarine Core", "share": 35}, {"name": "Ristul's Devotion", "share": 35}, {"name": "Wind Waker", "share": 32}],
+      "souvenirs": ["Imperator's Regalia", "Frenzied Whistle", "Heavy Dice", "Spectral Prowlers", "Trample Claws"],
+      "combos": [
+        {"souvenirs": ["Frenzied Whistle", "Imperator's Regalia"], "seen": 9, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Imperator's Regalia", "Spectral Prowlers"], "seen": 7, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Heavy Dice", "Imperator's Regalia"], "seen": 6, "gear": ["Trident", "Aghanim's Scepter"]},
+        {"souvenirs": ["Imperator's Regalia", "Trample Claws"], "seen": 5, "gear": ["Trident", "Aghanim's Scepter"]}
+      ]
+    },
+    "techies": {
+      "winning_builds": 34,
+      "antiques": [{"name": "Spell Prism", "share": 47}, {"name": "Trident", "share": 44}, {"name": "Force Boots", "share": 29}],
+      "items": [{"name": "Octarine Core", "share": 65}, {"name": "Wind Waker", "share": 41}, {"name": "Boots of Bearing", "share": 26}, {"name": "Aghanim's Shard", "share": 24}, {"name": "Aghanim's Scepter", "share": 18}, {"name": "Bloodstone", "share": 18}],
+      "souvenirs": ["Spare Coil", "Keen Beacon", "Cluster Charge", "Voodoo Staff", "Aggron's Lucky Tibia"],
+      "combos": [
+        {"souvenirs": ["Aggron's Lucky Tibia", "Spare Coil"], "seen": 4, "gear": ["Spell Prism", "Octarine Core"]},
+        {"souvenirs": ["Voodoo Staff", "Keen Beacon"], "seen": 2, "gear": ["Spell Prism"]},
+        {"souvenirs": ["Keen Beacon", "Spare Coil"], "seen": 2, "gear": ["Trident"]}
+      ]
+    },
+    "timbersaw": {
+      "winning_builds": 99,
+      "antiques": [{"name": "Spell Prism", "share": 35}, {"name": "Arcanist's Armor", "share": 20}, {"name": "Timeless Relic", "share": 20}],
+      "items": [{"name": "Kaya and Sange", "share": 54}, {"name": "Guardian Greaves", "share": 52}, {"name": "Aghanim's Shard", "share": 42}, {"name": "Bloodstone", "share": 42}, {"name": "Octarine Core", "share": 37}, {"name": "Wind Waker", "share": 28}],
+      "souvenirs": ["Barbed Plate", "Gorgon's Gem", "Keen Beacon", "Nishai Totem", "Veil of Avernus"],
+      "combos": [
+        {"souvenirs": ["Barbed Plate", "Gorgon's Gem"], "seen": 6, "gear": ["Arcanist's Armor", "Guardian Greaves"]},
+        {"souvenirs": ["Voodoo Staff", "Warped Saw"], "seen": 4, "gear": ["Timeless Relic", "Guardian Greaves"]},
+        {"souvenirs": ["Staff of the Scion", "Gorgon's Gem"], "seen": 3, "gear": ["Consecrated Wraps"]},
+        {"souvenirs": ["Barbed Plate", "Nishai Totem"], "seen": 3, "gear": ["Arcanist's Armor", "Bloodstone"]}
+      ]
+    },
+    "troll-warlord": {
+      "winning_builds": 171,
+      "antiques": [{"name": "Treads of Ermacor", "share": 33}, {"name": "Spell Prism", "share": 31}, {"name": "Paladin Sword", "share": 17}],
+      "items": [{"name": "Aghanim's Scepter", "share": 78}, {"name": "Ristul's Devotion", "share": 37}, {"name": "Daedalus", "share": 26}, {"name": "Aghanim's Shard", "share": 21}, {"name": "Sabatons of Mordiggian", "share": 15}, {"name": "Satanic", "share": 15}],
+      "souvenirs": ["Nothl Spear", "Snowball from Cobalt", "Berserker's Kit", "Hypnotic Salts", "Jaw of the Vile"],
+      "combos": [
+        {"souvenirs": ["Nothl Spear", "Berserker's Kit"], "seen": 8, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Nothl Spear", "Jaw of the Vile"], "seen": 6, "gear": ["Spell Prism", "Aghanim's Scepter"]},
+        {"souvenirs": ["Nothl Spear", "Shopkeeper's Favor"], "seen": 5, "gear": ["Treads of Ermacor", "Aghanim's Scepter"]},
+        {"souvenirs": ["Nothl Spear", "Snowball from Cobalt"], "seen": 5, "gear": ["Treads of Ermacor", "Aghanim's Scepter"]}
+      ]
+    },
+    "ursa": {
+      "winning_builds": 32,
+      "antiques": [{"name": "Watcher's Gaze", "share": 41}, {"name": "Treads of Ermacor", "share": 34}, {"name": "Paladin Sword", "share": 28}],
+      "items": [{"name": "Aghanim's Shard", "share": 66}, {"name": "Daedalus", "share": 50}, {"name": "Satanic", "share": 34}, {"name": "Aghanim's Scepter", "share": 28}, {"name": "Ristul's Devotion", "share": 25}, {"name": "Sange and Yasha", "share": 25}],
+      "souvenirs": ["Bear Scout's Sash", "Rampage Paws", "Snowball from Cobalt", "Sharp Shredders", "Side Gunner"],
+      "combos": [
+        {"souvenirs": ["Bear Scout's Sash", "Rampage Paws"], "seen": 4, "gear": ["Slippers of the Abyss", "Aghanim's Scepter"]},
+        {"souvenirs": ["Bear Scout's Sash", "Yurnero's Katana"], "seen": 3, "gear": ["Aghanim's Scepter"]},
+        {"souvenirs": ["Sharp Shredders", "Snowball from Cobalt"], "seen": 3, "gear": ["Slippers of the Abyss", "Daedalus"]},
+        {"souvenirs": ["Yurnero's Katana", "Aziyog Scythe"], "seen": 2, "gear": ["Daedalus"]}
+      ]
+    },
+    "venomancer": {
+      "winning_builds": 51,
+      "antiques": [{"name": "Trident", "share": 55}, {"name": "Slippers of the Abyss", "share": 25}, {"name": "Spell Prism", "share": 22}],
+      "items": [{"name": "Aghanim's Shard", "share": 61}, {"name": "Octarine Core", "share": 35}, {"name": "Wind Waker", "share": 29}, {"name": "Aghanim's Scepter", "share": 27}, {"name": "Bloodstone", "share": 27}, {"name": "Boots of Bearing", "share": 27}],
+      "souvenirs": ["King's Pincer", "Serpent Locket", "Keen Beacon", "Frostburn Skull", "Miasma Fang"],
+      "combos": [
+        {"souvenirs": ["King's Pincer", "Ultimyr Hellchains"], "seen": 5, "gear": ["Trident", "Bloodstone"]},
+        {"souvenirs": ["Frostburn Skull", "Serpent Locket"], "seen": 4, "gear": ["Ballista", "Boots of Bearing"]},
+        {"souvenirs": ["Circlet of the Omniscience", "Spiteblood Gland"], "seen": 3, "gear": ["Aghanim's Scepter"]},
+        {"souvenirs": ["Staff of the Scion", "Keen Beacon"], "seen": 2, "gear": ["Ballista"]}
+      ]
+    },
+    "void-spirit": {
+      "winning_builds": 87,
+      "antiques": [{"name": "Trident", "share": 86}, {"name": "Treads of Ermacor", "share": 53}, {"name": "Spell Prism", "share": 31}],
+      "items": [{"name": "Aghanim's Shard", "share": 52}, {"name": "Daedalus", "share": 49}, {"name": "Octarine Core", "share": 37}, {"name": "Aghanim's Scepter", "share": 31}, {"name": "Satanic", "share": 22}, {"name": "Bloodstone", "share": 18}],
+      "souvenirs": ["Dimensional Blade", "Aether Echoes", "Nishai Totem", "Xin's Flame", "Reverberating Gloves"],
+      "combos": [
+        {"souvenirs": ["Dimensional Blade", "Nishai Totem"], "seen": 10, "gear": ["Trident", "Aghanim's Scepter"]},
+        {"souvenirs": ["Xin's Flame", "Nishai Totem"], "seen": 5, "gear": ["Trident", "Aghanim's Scepter"]},
+        {"souvenirs": ["Aether Echoes", "Dimensional Blade"], "seen": 4, "gear": ["Trident", "Daedalus"]},
+        {"souvenirs": ["Aether Echoes", "Xin's Flame"], "seen": 4, "gear": ["Trident", "Aghanim's Scepter"]}
+      ]
+    },
+    "windranger": {
+      "winning_builds": 89,
+      "antiques": [{"name": "Treads of Ermacor", "share": 44}, {"name": "Trident", "share": 37}, {"name": "Ballista", "share": 30}],
+      "items": [{"name": "Daedalus", "share": 82}, {"name": "Hydra's Breath", "share": 45}, {"name": "Satanic", "share": 37}, {"name": "Mjollnir", "share": 33}, {"name": "Octarine Core", "share": 16}, {"name": "Aghanim's Shard", "share": 12}],
+      "souvenirs": ["Bladed Fletchettes", "Scattering Prism", "Behemoth's Sinew", "Spectral Prowlers", "Flightless Tachi"],
+      "combos": [
+        {"souvenirs": ["Bladed Fletchettes", "Scattering Prism"], "seen": 7, "gear": ["Ballista", "Daedalus"]},
+        {"souvenirs": ["Bladed Fletchettes", "Slyrak's Heart"], "seen": 4, "gear": ["Daedalus"]},
+        {"souvenirs": ["Aggron's Lucky Tibia", "Bladed Fletchettes"], "seen": 2, "gear": ["Daedalus"]},
+        {"souvenirs": ["Behemoth's Sinew", "Olympian Gauntlets"], "seen": 2, "gear": ["Daedalus"]}
+      ]
+    }
+  }
+}

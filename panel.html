@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><title>Midway · 联动面板</title>
+<style>
+body{margin:12px;background:#101d24;color:#edf7f8;font:14px/1.65 system-ui;overflow-wrap:anywhere}
+h1{font-size:16px;color:#7de0bf}small{color:#a7bdc9;font-size:12px}
+strong{display:block;color:#ffd384}p{white-space:pre-line}
+</style>
+<small> MIDWAY　/　手动预览</small>
+<main aria-live="polite"></main>
+<script>
+const run_id=location.hash.slice(1), main=document.querySelector('main');
+let after=-1, minimum=0, timer;
+function clear(){clearTimeout(timer);main.replaceChildren()}
+function line(tag,value){
+ const item=document.createElement(tag);item.textContent=value;main.append(item)
+}
+let displayed=0;
+new BroadcastChannel(run_id).onmessage=e=>{minimum=e.data;if(displayed<minimum)clear()};
+function render(d,ttl){
+ clear();
+ if(!d||d.revision<minimum||ttl<=0||d.hide_overlay)return;
+ displayed=d.revision;
+ timer=setTimeout(clear,ttl);
+ const a=d.advice;
+ line('h1',d.hero+' · R'+d.room+' · '+({hero:'选人',shop:'商店',prep:'准备'})[a.scene]);
+ if(a.scene==='hero'){
+  line('strong',a.action+' · '+a.reason);
+  line('p',(d.build?.adjusted_targets||d.targets).slice(0,3).join(' / '));
+  line('p',(d.build?.adjusted_skills||d.skills).join(' → '))
+ }else if(a.scene==='shop'){
+  const x=d.choices.find(c=>c.slot_id===a.target_id);
+  line('strong',(x?x.slot_id+' '+x.entity_id+' · ':'')+a.action+(a.cost==null?'':' · '+a.cost+' 金'));
+  if(!x&&a.balance!=null)line('p','余 '+a.balance+' 金');
+  line('p',a.reason)
+ }else{line('strong',a.action);line('p',a.reason)}
+ line('p',d.messages.join('\n'));
+ line('small','本局版本 '+d.revision+'　货架 '+d.shop_revision)
+}
+async function watch(){
+ while(true){
+  const res=await fetch('/watch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run_id,after})});
+  const data=await res.json();
+  if(data.closed||data.error){clear();line('p',data.error||'本局已结束');return}
+  after=data.event;render(data.result,data.ttl)
+ }
+}
+watch().catch(()=>{clear();line('p','连接中断，请重新打开面板')})
+</script></html>

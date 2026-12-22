@@ -1,0 +1,7 @@
+[
+  {"hero":"sniper","room":0},
+  {"hero":"sniper","room":6,"gold":1900,"offers":{"Ballista":1800}},
+  {"hero":"sniper","room":13,"gold":1900,"missing":true,"life":800,"offers":{"Ballista":1800}},
+  {"clear":true},
+  {"new_run":true,"hero":"lina","room":0}
+]
